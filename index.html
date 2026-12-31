@@ -12,6 +12,8 @@
 .field{width:100%;background:#fff;color:var(--ink);border:1px solid #dfe4e9;border-radius:9px;padding:11px;margin:5px 0 10px;font:inherit}.small{font-size:12px;color:var(--muted);line-height:1.5}.exercise{border:1px solid #edf0f3;border-radius:13px;padding:14px;margin:12px 0;box-shadow:0 3px 12px rgba(34,48,62,.05)}.meta{font-size:12px;color:var(--muted);margin:5px 0 10px}.head,.set{display:grid;grid-template-columns:28px 1fr 1fr 32px;gap:6px;align-items:center}.head{font-size:12px;color:#444b52;text-align:center;padding:8px 0}.set{margin:6px 0;padding:7px 0;border-top:1px solid #f0f1f3}.set input{min-width:0;width:100%;padding:10px 3px;text-align:center;border:1px solid #e4e8ec;border-radius:8px;background:#fff;color:var(--ink)}.set input[type=checkbox]{accent-color:var(--blue);height:22px}.history{background:#f8fafc;border:1px solid #edf0f3;border-radius:10px;padding:10px;margin-top:10px;font-size:12px}.histrow{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e9edf1;padding:7px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid #e7eaee;display:flex;justify-content:space-around;padding:9px 5px max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(35,45,55,.04)}.nav button{background:none;border:0;color:#81868c;font-size:11px;min-width:60px}.nav b{display:block;font-size:22px;margin-bottom:3px}.nav .active{color:#292b30;font-weight:750}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f7fafb;border:1px solid var(--line);border-radius:11px;padding:12px}.stat strong{font-size:21px;display:block}.stat span{font-size:10px;color:var(--muted)}
 </style></head><body>
+<div id="pullRefresh" style="position:fixed;z-index:9999;top:env(safe-area-inset-top,0px);left:50%;transform:translate(-50%,-150%);background:#fff;border:1px solid #e9edf1;border-radius:22px;padding:9px 16px;box-shadow:0 4px 16px #26343a22;color:#465cff;font-size:13px;font-weight:700;transition:transform .18s;pointer-events:none">↓ Suelta para actualizar</div>
+
 <header class="hero"><div class="ey">TRAINING JOURNAL · 2027</div><div class="brand">Stride <span style="color:var(--blue)">+</span> Strength</div><div class="muted">Planifica. Entrena. Registra tu progreso.</div></header>
 <main><div class="tabs"><button class="tab active" data-page="calendar">Calendario</button><button class="tab" data-page="strength">Fuerza</button><button class="tab" data-page="running">Running</button><button class="tab" data-page="progress">Progreso</button></div><section id="calendar"></section><section id="strength" class="hidden"></section><section id="running" class="hidden"></section><section id="progress" class="hidden"></section></main>
 <nav class="nav"><button class="active" data-page="calendar"><b>▦</b>Agenda</button><button data-page="strength"><b>✦</b>Fuerza</button><button data-page="running"><b>↗</b>Running</button><button data-page="progress"><b>▥</b>Progreso</button></nav>
@@ -46,5 +48,41 @@ function chooseRun(i){runningPage(i)}
 function saveRun(i){let s=state.sessions[selected]||{};s.type='run'+i;s.km=document.getElementById('km').value;s.time=document.getElementById('time').value;s.note=document.getElementById('rn').value;s.completed=true;state.sessions[selected]=s;save();page('calendar')}
 function progressPage(){let entries=Object.entries(state.sessions).filter(([d,s])=>s.completed).sort((a,b)=>b[0].localeCompare(a[0])),runs=entries.filter(([d,s])=>s.type?.startsWith('run')),lifts=entries.filter(([d,s])=>s.type?.startsWith('strength'));document.getElementById('progress').innerHTML='<div class="ey2">Tu evolución</div><h2>Historial de entrenamientos</h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>Sesiones</span></div><div class="stat"><strong>'+lifts.length+'</strong><span>Fuerza</span></div><div class="stat"><strong>'+runs.length+'</strong><span>Running</span></div></div><div class="card"><h3>Sesiones anteriores</h3>'+(entries.length?entries.map(([d,s])=>'<div class="line"><div class="ico">'+(s.type?.startsWith('run')?'↗':'✦')+'</div><div class="grow"><b>'+label(s.type)+'</b><div class="small">'+date(d).toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(s.km?' · '+s.km+' km':'')+(s.time?' · '+s.time:'')+'</div></div><span style="color:var(--a)">✓</span></div>').join(''):'<p class="muted">Todavía no hay sesiones completadas.</p>')+'</div><div class="card"><h3>Respaldo de datos</h3><p class="small">Los registros se guardan en este navegador. Exporta una copia periódicamente.</p><button class="primary" onclick="backup()">Exportar mis datos</button><label class="primary" style="display:block;text-align:center;cursor:pointer">Importar copia<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div>'}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='stride-strength-backup.json';a.click();URL.revokeObjectURL(a.href)}function restore(e){let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);state.schedule=state.schedule||defaults;state.sessions=state.sessions||{};save();page('calendar');alert('Copia importada.')}catch{alert('Archivo no válido.')}};r.readAsText(e.target.files[0])}
-calendar();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+calendar();
+
+// Actualización automática de la aplicación instalada
+let refreshingAfterUpdate=false;
+if('serviceWorker' in navigator){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(hadController&&!refreshingAfterUpdate){refreshingAfterUpdate=true;window.location.reload();}
+  });
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    reg.update().catch(()=>{});
+    setInterval(()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});},60000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+  }).catch(()=>{});
+}
+// Gesto pull-to-refresh: solo cuando la página está en el inicio
+(()=>{
+  let startY=0,pulling=false;
+  const badge=document.getElementById('pullRefresh');
+  document.addEventListener('touchstart',e=>{
+    if(window.scrollY<=0&&e.touches.length===1){startY=e.touches[0].clientY;pulling=true;}
+    else pulling=false;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!pulling||window.scrollY>0)return;
+    const distance=Math.max(0,Math.min(105,e.touches[0].clientY-startY));
+    if(distance>8){badge.style.transform='translate(-50%,'+(Math.min(distance-55,12))+'px');badge.textContent=distance>78?'↑ Suelta para actualizar':'↓ Arrastra para actualizar';}
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!pulling)return;
+    const distance=e.changedTouches[0].clientY-startY;
+    if(window.scrollY<=0&&distance>78){badge.textContent='Actualizando…';badge.style.transform='translate(-50%,12px)';window.location.reload();}
+    else badge.style.transform='translate(-50%,-150%)';
+    pulling=false;
+  },{passive:true});
+})();
+
 </script></body></html>
