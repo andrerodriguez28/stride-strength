@@ -102,7 +102,7 @@ function strengthBlockInfo(s){const w=strengthWeekFor(s),block=Math.floor(w/4)+1
 function startWeek(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
 function page(p){document.querySelectorAll('section').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='calendar')calendar();if(p==='strength')strengthPage();if(p==='running')runningPage();if(p==='progress')progressPage();if(p==='weight')weightPage();}
 document.querySelectorAll('[data-page]').forEach(x=>{x.addEventListener('click',()=>page(x.dataset.page));});
-let programKind='running',programWeek=0,strengthModeChoice='gym';
+let programKind=state.programSelection==='strength'?'strength':'running',programWeek=Number.isInteger(state.programWeek)?state.programWeek:0,strengthModeChoice=state.strengthModeChoice||'gym';
 function calendar(){
  const kind=state.programSelection==='strength'?'strength':(state.programSelection==='running'?'running':programKind);
  programKind=kind;
@@ -129,12 +129,11 @@ function calendar(){
    h+='<button class="program-workout" onclick="startProgramWorkout(\'running\','+d+')"><div class="program-thumb running-thumb">↗</div><div class="program-workout-title"><b>'+labels[d]+'</b><span>'+(completed?'Completed':'Start workout')+'</span><small>Week '+(programWeek+1)+' · '+(d===0?'Easy effort':'Quality session')+'</small></div><span class="program-arrow">›</span></button>';
   }
  }
- h+='<div class="card program-custom"><b>Add my own workout</b><p class="small">Custom workouts can be added separately.</p><span>＋</span></div>';
  document.getElementById('calendar').innerHTML=h;
 }
 function selectProgramKind(kind){programKind=kind;state.programSelection=kind;programWeek=0;save();calendar();}
-function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?9:11,w));calendar();}
-function chooseProgramStrengthMode(mode){strengthModeChoice=mode;calendar();}
+function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?9:11,w));state.programWeek=programWeek;save();calendar();}
+function chooseProgramStrengthMode(mode){strengthModeChoice=mode;state.strengthModeChoice=mode;save();calendar();}
 function startProgramWorkout(kind,index){
  selected=iso(new Date());view=date(selected);
  const x=state.sessions[selected]||{};
