@@ -242,7 +242,7 @@ function calendar(){
  document.getElementById('calendar').innerHTML=h;
 }
 function selectProgramKind(kind){programKind=kind;state.programSelection=kind;programWeek=0;save();calendar();}
-function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?9:11,w));state.programWeek=programWeek;save();calendar();}
+function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?((state.runningProgram==='21k')?15:9):11,w));state.programWeek=programWeek;save();calendar();}
 function chooseProgramStrengthMode(mode){strengthModeChoice=mode;state.strengthModeChoice=mode;save();calendar();}
 function startProgramWorkout(kind,index){
  selected=iso(new Date());view=date(selected);
@@ -360,7 +360,7 @@ function runSectionCard(section,si,wi,ri,ses){
  return '<div class="run-section"><div class="run-section-head">'+section.title+'</div><div class="run-section-body"><p class="run-section-description">'+section.description+'</p><div class="run-prescription"><b>'+(section.target||section.duration)+'</b> @ '+section.mode+'</div><div class="run-table-head"><span>Round</span><span colspan="2">Time (min / sec)</span><span>Distance (m)</span><span>✓</span></div>'+rows+'<button class="run-add-round" onclick="addRunRound('+wi+','+ri+','+si+')">＋ Add round</button></div></div>';
 }
 function runningPage(force){
- const wi=runningBrowseWeek,i=force===undefined?runningSelectedSession:force,ses=state.sessions[selected]||{},sections=runPlanDetails[wi*2+i]||[],started=!!(ses.runStarted&&ses.programKind==='running'&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
+ const wi=runningBrowseWeek,i=Math.max(0,Math.min(sessionCount-1,force===undefined?runningSelectedSession:force)),ses=state.sessions[selected]||{},sections=runPlanDetails[wi*2+i]||[],started=!!(ses.runStarted&&ses.programKind==='running'&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
  runningSelectedSession=i;
  if(runTracking&&!started)runTracking=false;
  const intro='<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(wi+1)+'</b><p>'+ (i===0?'Easy Run · Build endurance at a comfortable effort.':'Quality Run · Build endurance and control your effort.')+'</p><small>10-week plan · Focus on endurance, not speed.</small></div></div>';
@@ -380,7 +380,7 @@ function beginRun(i){
  state.sessions[selected]=x;save();runningSelectedSession=i;runTracking=true;runFinishPrompt=false;runningPage(i);
 }
 function runningBackToDetails(){runTracking=false;runningPage(runningSelectedSession);}
-function browseRunWeek(w){runningBrowseWeek=Math.max(0,Math.min(9,w));runTracking=false;runningPage(runningSelectedSession);}
+function browseRunWeek(w){runningBrowseWeek=Math.max(0,Math.min((state.runningProgram==='21k'?15:9),w));runTracking=false;runningPage(runningSelectedSession);}
 function chooseRun(i){runningSelectedSession=i;runTracking=false;runningPage(i);}
 function setRunRound(wi,ri,si,round,field,value){
  const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key][round]=ses.runRounds[key][round]||{};ses.runRounds[key][round][field]=value;state.sessions[selected]=ses;save();
@@ -392,7 +392,7 @@ function cancelFinishRun(){const el=document.getElementById('run-finish-modal');
 function saveRun(i){
  const x=state.sessions[selected]||{};let total=0;
  Object.values(x.runRounds||{}).forEach(rows=>rows.forEach(v=>{if(v&&v.distance)total+=Number(v.distance)||0;}));
- x.type='run'+i;x.programKind='running';x.workoutIndex=i;x.programWeek=runningBrowseWeek;
+ x.type='run'+i;x.programKind='running';x.runProgram=x.runProgram||state.runningProgram||'10k';x.workoutIndex=i;x.programWeek=runningBrowseWeek;
  x.km=(total/1000).toFixed(2);x.time='';
  x.note=(document.getElementById('run-finish-note')||{}).value||x.note||'';
  x.completed=true;x.runStarted=false;x.runFinishedAt=new Date().toISOString();state.sessions[selected]=x;save();
