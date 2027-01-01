@@ -257,6 +257,7 @@ function buildFiveKDetails(){
   else if(wi===4)main={title:si===0?'Easy Run':'Progressive Run',description:si===0?w.easy:w.quality,target:si===0?'10–12 min continuous @ JOG (RPE 4–5)':'3 min @ RPE 5 · 3 min @ RPE 6 · 3 min @ RPE 7',mode:'JOG',rounds:1,rest:si===0?'':'60 sec WALK between efforts'};
   else if(wi===7)main={title:si===0?'Easy Run':'Sustained 5KM',description:si===0?w.easy:w.quality,target:si===0?'Easy effort':'5 km @ JOG (RPE 6–7)',mode:'RUN',rounds:1};
   else main={title:si===0?'Easy Run':(wi===5?'Threshold Run':'Tempo Run'),description:si===0?w.easy:w.quality,target:si===0?'Easy conversational effort':'See session notes',mode:'RUN',rounds:1};
+  if(wi===0&&si===1){const pace={title:'Pace Work',description:'3 × 20 seconds slightly faster jog, with 1 minute walking between efforts.',target:'20 sec @ JOG (RPE 7)',mode:'FAST JOG',rounds:3,rest:'1 min WALK'};return [warm,main,pace,cool];}
   return [warm,main,cool];
  }));
 }
