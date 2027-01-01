@@ -24,14 +24,17 @@ const strength=[
 {name:'Time Crunch Gym · Day 3',items:[['DB Sumo Deadlift','6–10','','',['BB Conventional Deadlift','DB Deadlift']],['DB Sumo Squat','10–15','','',['Goblet Squat']],['KB Swing','10–15','','',['DB Swing']],['DB Floor Press','8–12','','',['DB Bench Press']],['Machine Chest Flies','8–10','','',['Cable Chest Fly']],['Zottman Curls','12–15','','',['DB Bicep Curls']]]}
 ];
 const plan=[
-['6–7 km fácil (RPE 3–4/10) + 4 × 20 s progresivos.','9–10 km fácil y constante (RPE 3–4/10).'],
-['7 km fácil + 5 × 20 s progresivos.','10 km fácil. Mantén conversación cómoda.'],
-['7–8 km total: 15 min fácil + 3 × 5 min steady (RPE 6/10), 2 min trote suave entre bloques + enfriamiento.','11 km fácil.'],
-['6–7 km muy fácil (semana de descarga).','9 km fácil.'],
-['8 km total: 15 min fácil + 4 × 5 min tempo controlado (RPE 6–7/10), 2 min trote suave + enfriamiento.','12 km fácil.'],
-['7–8 km fácil + 5 × 20 s progresivos.','13 km fácil y relajado.'],
-['9 km total: 15 min fácil + 3 × 8 min steady (RPE 6/10), 3 min trote suave + enfriamiento.','14 km fácil.'],
-['7 km fácil, sin forzar.','11–12 km fácil (semana de consolidación).']];
+['Easy Run · 500 m × 3–4 (RPE 5), caminar 90 s (RPE 3) entre repeticiones. Calentamiento 5–10 min de trote/caminata; enfriamiento 5–10 min caminando.','Quality Run · 4 × (500 m RPE 5 + caminar 1 min RPE 3), después 3 × 20 s de trote rápido (RPE 7) con 1 min caminando (RPE 3). Calentar y enfriar 5–10 min.'],
+['Easy Run · 4 × 600 m (RPE 5), caminar 90 s entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · 4 × 800 m (RPE 6–7), caminar 2 min entre repeticiones. Calentar y enfriar 5–10 min.'],
+['Easy Run · 5 × 800 m (RPE 5), caminar 90 s entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · 3 × 1 km (RPE 6), caminar 90 s entre repeticiones. Calentar y enfriar 5–10 min.'],
+['Easy Run · 3 × 1 km (RPE 5), caminar 1 min entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · Tempo: 4 × [1 km (RPE 6), caminar 90 s, 800 m más rápido (RPE 7), caminar 90 s]. Calentar y enfriar 5–10 min.'],
+['Easy Run · 2 km continuos (RPE 5–6). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Progressive: 1 km RPE 5 + 1 km RPE 6 + 1 km RPE 7; caminar 90 s entre bloques. Repetir si te sientes bien. Calentar y enfriar 5–10 min.'],
+['Easy Run · 2,5 km continuos (RPE 4–5). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Threshold: 2 × 2 km (RPE 6), caminar 120 s entre bloques. Calentar y enfriar 5–10 min.'],
+['Easy Run · 3 km continuos (RPE 4–5). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Tempo: 3 km (RPE 6) + caminar 90 s + 2 km (RPE 6–7). Calentar y enfriar 5–10 min.'],
+['Easy Run · 4 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Distance work: 3 km + 2 km + 1 km (RPE 5–7), caminar 90 s entre bloques. Calentar y enfriar 5–10 min.'],
+['Easy Run · 5 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · 4 km (RPE 5–7) + caminar 90 s + 3 km (RPE 5–7). Calentar y enfriar 5–10 min.'],
+['Easy Run · 6 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Sustained 10KM: correr 10 km (RPE 5–7). Se permiten pausas caminando si hace falta; busca un esfuerzo constante y termina fuerte. Calentar y enfriar 5–10 min.']
+];
 const defaults={'1':'strength0','3':'strength1','5':'strength2','0':'run1'};
 let state={};
 try{state=JSON.parse(localStorage.getItem('ss_state')||'{}')||{};}catch(err){state={};}
@@ -44,7 +47,7 @@ function date(s){const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[
 function save(){localStorage.setItem('ss_state',JSON.stringify(state));}
 function label(t){const names={strength0:'Fuerza · Día 1',strength1:'Fuerza · Día 2',strength2:'Fuerza · Día 3',run0:'Running · Sesión 1',run1:'Running · Sesión 2',rest:'Descanso'};return names[t]||'Descanso';}
 function type(s){return state.schedule[String(date(s).getDay())]||'rest';}
-function weekFor(s){const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(7,Math.floor(days/7)));}
+function weekFor(s){const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(9,Math.floor(days/7)));}
 function strengthWeekFor(s){const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(11,Math.floor(days/7)));}
 function strengthBlockInfo(s){const w=strengthWeekFor(s),block=Math.floor(w/4)+1,weekIn=w%4+1,deload=weekIn===4;const names=['Base técnica','Sobrecarga progresiva','Consolidación'];return {w,block,weekIn,deload,name:names[block-1]};}
 function startWeek(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
