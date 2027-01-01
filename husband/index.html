@@ -125,7 +125,7 @@ function schedule(k,v){if(v==='rest'){delete state.schedule[k];}else{state.sched
 function openStrength(i){page('strength');strengthPage(i);}
 function activeStrength(di){const ses=state.sessions[selected]||{};return ses.strengthMode==='timeCrunch'?strengthTimeCrunch[di]:strength[di];}
 function exerciseChoice(di,ei){const id=di+'-'+ei,ses=state.sessions[selected]||{},items=activeStrength(di).items;return (ses.exerciseOverrides&&ses.exerciseOverrides[id])||(state.permanentExercises&&state.permanentExercises[id])||((state.blockExercises&&state.blockExercises[strengthBlockInfo(selected).block+'-'+di+'-'+ei])||items[ei][0]);}
-function exerciseOptions(di,ei){const item=activeStrength(di).items[ei];return [item[0]].concat(item[4]||[]);}
+function exerciseOptions(di,ei){const current=activeStrength(di).items[ei],catalog=(strength[di]&&strength[di].items[ei])||current,all=[current[0],catalog[0]].concat(catalog[4]||[]);return [...new Set(all)];}
 function exerciseHistory(name,legacy){const k='ex:'+name;const entries=Object.entries(state.sessions).filter(([d,x])=>x.exercises&&((x.exercises[k]&&x.exercises[k].some(v=>v.w||v.r))||(name===strength[0].items[0][0]&&x.exercises[legacy]))).sort((a,b)=>a[0].localeCompare(b[0]));return entries.slice(-5).reverse().map(([d,x])=>{const vals=x.exercises[k]||x.exercises[legacy]||[];return '<div class="histrow">'+date(d).toLocaleDateString('es',{day:'numeric',month:'short'})+' · '+vals.map(v=>v.w?v.w+' kg × '+(v.r||'—'):'—').join(' · ')+'</div>';}).join('');}
 function strengthSuperset(di,ei,mode){
  if(mode!=='timeCrunch')return '';
