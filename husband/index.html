@@ -450,10 +450,10 @@ function finishStrength(di){
  if(!rows.length){alert('Add at least one completed set before saving this workout.');return;}
  const x=state.sessions[selected]||{};x.completed=true;x.type='strength'+di;x.programKind='strength';x.workoutIndex=di;if(!Number.isInteger(x.programWeek))x.programWeek=strengthWeekFor(selected);state.sessions[selected]=x;save();page('calendar');
 }
-let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){runningSelectedSession=i;page('running');runningPage(i);}
+let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){runningBrowseWeek=programWeek;runningSelectedSession=i;runTracking=false;page('running');runningPage(i);}
 let runTracking=false,runFinishPrompt=false;
 function runSectionCard(section,si,wi,ri,ses){
- const key=((state.sessions[selected]||{}).runProgram||'10k')+'-'+wi+'-'+ri+'-'+si, saved=(ses.runRounds&&ses.runRounds[key])||[];
+ const key=((state.runningProgram)||'10k')+'-'+wi+'-'+ri+'-'+si, saved=(ses.runRounds&&ses.runRounds[key])||[];
  const count=Math.max(Number(section.rounds)||1,saved.length||0);
  let rows='';
  for(let r=0;r<count;r++){
