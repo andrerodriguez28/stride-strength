@@ -155,7 +155,7 @@ function strengthPage(force){
   const skipped=!!(ses.skipped&&ses.skipped[k]),options=exerciseOptions(di,ei);
   const targets=Array.isArray(e[1])?e[1]:String(e[1]||'—').split('/').map(x=>x.trim());
   const count=Math.max(baseSets,(ses.setCounts&&ses.setCounts[k])||0,vals.length);
-  h+='<div class="exercise"><div class="exercise-title"><div><h3>'+name+'</h3><div class="meta">'+(e[2]?'Tempo: '+e[2]:'')+(e[3]?' · Descanso '+e[3]:'')+'</div></div><button class="dots" aria-label="Opciones de ejercicio" onclick="toggleExerciseMenu('+di+','+ei+')">⋮</button></div>'+
+  h+='<div class="exercise"><div class="exercise-title"><div><h3>'+name+'</h3><div class="meta">'+(e[2]?'Tempo: '+e[2]:'')+(e[3]?' · Descanso '+e[3]:'')+'</div></div><span class="exercise-chevron">⌃</span></div>'+
   '<div class="exercise-actions"><label class="small">Cambiar ejercicio</label><select class="field" onchange="stageExercise('+di+','+ei+',this.value)">'+options.map(o=>'<option value="'+escapeHtml(o)+'" '+(o===name?'selected':'')+'>'+escapeHtml(o)+'</option>').join('')+'</select><button class="sec" onclick="skipExercise('+di+','+ei+')">'+(skipped?'Deshacer skip':'Skip hoy')+'</button></div>';
   if(!skipped){
    h+='<div class="set-head"><span>Sets</span><span>Reps</span><span>Weight</span><span></span></div>';
