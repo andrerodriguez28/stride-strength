@@ -194,10 +194,52 @@ const runPlanDetails=[
  {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ]
 ];
+
+const halfMarathonWeeks=[
+{total:'18 km',focus:'Base Building',note:'Week 1 sets the tone with a light total volume of 18KM to ease into the plan. The easy run should feel truly easy. The threshold session is short (4KM continuous), a chance to learn what controlled but uncomfortable (RPE 7) feels like.',e:[5,'5','5KM Easy Run'],t:[1,4,'7',1,'4KM at a steady effort RPE 7/10'],l:[7,'5','7KM Easy Effort RPE 5']},
+{total:'22 km',focus:'Volume Rising',note:'Week 2 adds volume across all sessions. The easy run increases to 6KM and threshold stretches to 5KM continuous. The 9KM long run finishes with a 500m push to practise finishing strong under fatigue.',e:[6,'5','6KM Easy Run RPE 5/10'],t:[1,5,'7',1,'5KM at a steady effort RPE 7/10'],l:[9,'5','9KM Easy Effort RPE 5/10 · Last 500M hard effort finish RPE 8/10','500 m','8']},
+{total:'24 km',focus:'Adapting',note:'Week 3 volume increases and threshold shifts to intervals (6 × 1000m) with 2:30 rest. Practise pacing across reps and aim for even splits. Consistency wins here; pace well early.',e:[6,'5','6KM Easy Run RPE 5/10'],t:[1,1,'7',1,'6x1000M RPE 7/10 · 2:30 mins rest/jog between sets',6,'2:30'],l:[10,'5','10KM Easy Effort RPE 5/10']},
+{total:'29 km',focus:'Hitting Threshold',note:'Week 4 brings a sharp jump in threshold work with 3 × 2000m reps. Double the work per rep, so pacing control is important. The long run reaches 12KM; focus on fuelling habits.',e:[7,'5','7KM Easy Run RPE 5/10'],t:[2,2,'7',2,'3x2000M RPE 7/10 · 3mins rest/jog between sets',3,'3'],l:[12,'5','12KM Easy Effort RPE 5/10']},
+{total:'32 km',focus:'Increase Efforts',note:'Easy and long runs climb to 7KM and 14KM. Threshold is one continuous 7KM at steady effort, with a push in the last 2KM. Reinforce recovery and rest-day quality.',e:[7,'5','7KM Easy Run RPE 5/10'],t:[2,7,'7–8',2,'7KM steady effort, controlled; last 2KM slightly faster push. RPE 7–8/10',1,'2 km'],l:[14,'5','14KM Easy Effort RPE 5/10']},
+{total:'36 km',focus:'Holding Efforts',note:'Week 6 adds another jump with 2 × 4000m at RPE 8, the highest intensity yet. These are hard efforts; respect recovery between reps. Easy running is now 8KM.',e:[8,'5','8KM Easy Run RPE 5/10'],t:[2,4,'8',2,'2x4000M RPE 8/10 · 3mins rest/jog between sets',2,'3'],l:[16,'5','16KM Easy Effort RPE 5/10']},
+{total:'37 km',focus:'Boosting Endurance',note:'Week 7 is about mental resilience. The 8KM steady threshold is the same effort as Week 5 but with more volume. The long run reaches 17KM, building confidence and clearing doubt.',e:[8,'5','8KM Easy Run RPE 5/10'],t:[2,8,'7–8',2,'8KM Steady Effort RPE 7–8/10'],l:[17,'5','17KM Easy Effort RPE 5/10']},
+{total:'39 km',focus:'Peak Volume',note:'Week 8 is peak volume at 39KM. All runs are near max for this block; the 9KM threshold is demanding and requires smart pacing.',e:[8,'5','8KM Easy Run RPE 5/10'],t:[2,9,'7',2,'9KM at a steady effort RPE 7/10'],l:[18,'5','18KM Easy Effort RPE 5/10']},
+{total:'14–18 km',focus:'Deload / Recovery',note:'Week 9 is the deload and should feel like a relief. The 3 × 1000m threshold session should feel sharp but manageable, not fatiguing. Absorb the work so far before building again.',e:[0,'5','30min Easy Run'],t:[1,1,'7',2,'3x1000M RPE 7/10 · 3mins rest/jog between sets',3,'3'],l:[8,'5','8KM Deload Run at an easy pace']},
+{total:'37 km',focus:'21KM Run Prep',note:'Week 10 reintroduces volume with an 18KM long run and a 9KM continuous threshold effort. Approach this like a race rehearsal and aim to hold a consistent pace without fading.',e:[8,'5','8KM Easy Run RPE 5/10'],t:[1,9,'7',2,'9KM Threshold Run · maintain a race pace for the full distance (RPE 7/10)'],l:[18,'7','18KM · Last 1KM at a slightly faster pace RPE 7/10','1 km','7']},
+{total:'33 km',focus:'Taper Begins',note:'Week 11 begins the taper with slightly reduced volume. The 8KM threshold should feel controlled and sharper than Week 10. The 14KM long run is still substantial; push for the last 2KM.',e:[8,'5','8KM Easy Run RPE 5/10'],t:[1,8,'7',2,'8KM Threshold Run · maintain a race pace for the full distance (RPE 7/10)'],l:[14,'5','14KM · Last 2KM at a slightly faster pace RPE 7/10','2 km','7']},
+{total:'31 km',focus:'Recovery Week',note:'Week 12 continues the taper with slightly shorter runs and reduced threshold volume (7KM). It is a recovery week. The 12–14KM long run includes a strong finish in the last 3KM.',e:[7,'5','7KM Easy Run RPE 5/10'],t:[2,7,'7–8',1,'7KM Threshold Run · maintain a race pace for the full distance (RPE 7–8/10)'],l:[14,'5','12–14KM Recovery Week · Last 3KM at a slightly faster pace RPE 7/10','3 km','7']},
+{total:'42 km',focus:'Final Build',note:'Week 13 is the final major build with a 42KM week total, the biggest yet. Test race gear, pacing, and nutrition exactly as on race day. Threshold could go up to 10KM; the long run could go up to 20KM.',e:[9,'5','8–9KM Easy Run RPE 5/10'],t:[2,10,'8',1,'9–10KM Threshold Run RPE 8/10'],l:[20,'6–7','18–20KM RPE 6/10 · Last 3KM at a slightly faster pace RPE 7/10','3 km','7']},
+{total:'29 km',focus:'Taper',note:'Week 14 tapers the load again; the hard work is done. Now we sharpen. Threshold is reduced to 6KM and the long run is 12–14KM easy.',e:[6,'5','6KM Easy Run RPE 5/10'],t:[2,6,'7–8',1,'6KM Threshold Run · maintain a race pace for the full distance (RPE 7–8/10)'],l:[14,'5','12–14KM Easy Run RPE 5/10']},
+{total:'28 km',focus:'Taper',note:'Week 15 volume drops further. Focus on feeling fast without fatigue, not pushing. Manage intensity well. Repeat 6KM threshold work and a shorter 10–12KM long run.',e:[6,'5','5–6KM Easy Run RPE 5/10'],t:[2,6,'7–8',1,'6KM Threshold Run · maintain a race pace for the full distance (RPE 7–8/10)'],l:[12,'5–6','10–12KM Easy Run RPE 5–6/10']},
+{total:'31.1 km',focus:'Final Week · Race Week',note:'Week 16 is race week. The 5KM easy run and short 3KM threshold serve as tune-ups. Arrive fresh and ready to run 21.1KM strong. Now it is about execution, fuelling, pacing, and trusting the process.',e:[5,'5','5KM Easy Run RPE 5/10'],t:[1,3,'7–8',1,'3KM Threshold Run · maintain a race pace for the full distance (RPE 7–8/10)'],l:[21.1,'','21.1KM Half Marathon Run']}
+];
+function buildHalfMarathonDetails(){
+ const out=[];
+ halfMarathonWeeks.forEach((w,wi)=>{
+  const e=w.e,t=w.t,l=w.l;
+  out.push([
+   {title:'Warm Up',description:'Light jog/walk for 5–10 minutes to prepare for the run.',duration:wi===0?'5 min walk':'5 min',mode:wi===0?'WALK':'JOG/WALK',rounds:1},
+   {title:'Easy Run',description:e[2],target:e[0]?e[0]+' km · RPE '+e[1]:'30 min · Easy effort',mode:'RUN',rounds:1},
+   {title:'Cool Down',description:'Cool-down for recovery: 5–10 min walk + stretching.',duration:'5 min',mode:'WALK',rounds:1}
+  ]);
+  const ts=[{title:'Warm Up',description:t[0]+'KM Warm Up',target:t[0]+' km',mode:'RUN',rounds:1}];
+  if(t[5])ts.push({title:'Threshold Work · Repeat '+t[5]+'x',description:t[4],target:t[1]+' km · RPE '+t[2],mode:'RUN',rounds:t[5],rest:(t[6]||'3')+' min REST/JOG'});
+  else ts.push({title:'Threshold Work',description:t[4],target:t[1]+' km · RPE '+t[2],mode:'RUN',rounds:1});
+  ts.push({title:'Cool Down',description:t[3]+'KM Cool Down',target:t[3]+' km',mode:'RUN',rounds:1});
+  out.push(ts);
+  const ls=[{title:'Warm Up',description:'Light jog/walk for 5–10 minutes to prepare for the run.',duration:'5 min',mode:'JOG/WALK',rounds:1},{title:'Long Run',description:l[2],target:l[0]+' km'+(l[1]?' · RPE '+l[1]:''),mode:'RUN',rounds:1}];
+  if(l[3])ls.push({title:'Finish Strong',description:'Finish the final '+l[3]+' at a slightly faster effort (RPE '+l[4]+').',target:l[3]+' · RPE '+l[4],mode:'RUN',rounds:1});
+  ls.push({title:'Cool Down',description:'Cool-down for recovery: 5–10 min walk + stretching.',duration:'5 min',mode:'WALK',rounds:1});
+  out.push(ls);
+ });
+ return out;
+}
+const halfMarathonDetails=buildHalfMarathonDetails();
+
 const defaults={'1':'strength0','3':'strength1','5':'strength2','0':'run1'};
 let state={};
 try{state=JSON.parse(localStorage.getItem('ss_husband_state')||'{}')||{};}catch(err){state={};}
-state.schedule=state.schedule||Object.assign({},defaults);
+state.schedule=state.schedule||Object.assign({},defaults);state.runningProgram=state.runningProgram===undefined?'10k':state.runningProgram;
 state.sessions=state.sessions||{};
 let selected='2027-01-04';
 let view=new Date(2027,0,4);
@@ -214,40 +256,35 @@ function page(p){document.querySelectorAll('section').forEach(x=>x.classList.tog
 document.querySelectorAll('[data-page]').forEach(x=>{x.addEventListener('click',()=>page(x.dataset.page));});
 let programKind=state.programSelection==='strength'?'strength':'running',programWeek=Number.isInteger(state.programWeek)?state.programWeek:0,strengthModeChoice=state.strengthModeChoice||'gym';
 function calendar(){
- const kind=state.programSelection==='strength'?'strength':(state.programSelection==='running'?'running':programKind);
- programKind=kind;
- const weeks=kind==='running'?10:12,days=kind==='running'?2:3;
- programWeek=Math.max(0,Math.min(weeks-1,programWeek));
- let tabs='<div class="program-week-tabs">';
- for(let w=0;w<weeks;w++)tabs+='<button class="'+(w===programWeek?'active':'')+'" onclick="selectProgramWeek('+w+')">Week '+(w+1)+'</button>';
- tabs+='</div>';
- const done=Object.values(state.sessions).filter(x=>x&&x.completed&&x.programKind===kind&&Number(x.programWeek)===programWeek).length;
- let h='<div class="program-top"><div><div class="ey2">TU PROGRAMA</div><h2>Training</h2></div><span class="pill">'+done+' / '+days+' Completed</span></div>'+
- '<label class="small">Seleccionar programa</label><select class="field program-dropdown" onchange="selectProgramKind(this.value)"><option value="running" '+(kind==='running'?'selected':'')+'>Running · 10 weeks</option><option value="strength" '+(kind==='strength'?'selected':'')+'>Strength · 12 weeks</option></select>'+
- '<div class="program-progress"><span style="width:'+Math.min(100,done/days*100)+'%"></span></div><div class="row"><span class="muted">'+done+' / '+days+' Completed</span><b>Week '+(programWeek+1)+' of '+weeks+'</b></div>'+tabs;
- if(kind==='strength'){
-  h+='<div class="program-mode"><button class="'+(strengthModeChoice==='gym'?'active':'')+'" onclick="chooseProgramStrengthMode(\'gym\')">Gym</button><button class="'+(strengthModeChoice==='timeCrunch'?'active':'')+'" onclick="chooseProgramStrengthMode(\'timeCrunch\')">Time Crunch Gym</button></div>';
-  for(let d=0;d<3;d++){
-   const completed=Object.values(state.sessions).some(x=>x&&x.completed&&x.programKind==='strength'&&Number(x.programWeek)===programWeek&&Number(x.workoutIndex)===d);
-   const p=(strengthModeChoice==='timeCrunch'?strengthTimeCrunch:strength)[d];
-   h+='<button class="program-workout" onclick="startProgramWorkout(\'strength\','+d+')"><div class="program-thumb strength-thumb">✦</div><div class="program-workout-title"><b>Day '+(d+1)+'</b><span>'+(completed?'Completed':'Start workout')+'</span><small>'+p.items.length+' exercises</small></div><span class="program-arrow">›</span></button>';
+ const kind=state.programSelection==='strength'?'strength':'running';programKind=kind;const activeRun=state.runningProgram||'none';
+ const weeks=kind==='running'?(activeRun==='21k'?16:10):12,days=kind==='running'?(activeRun==='21k'?3:2):3;programWeek=Math.max(0,Math.min(weeks-1,programWeek));
+ let tabs='<div class="program-week-tabs">'+Array.from({length:weeks},(_,w)=>'<button class="'+(w===programWeek?'active':'')+'" onclick="selectProgramWeek('+w+')">Week '+(w+1)+'</button>').join('')+'</div>';
+ const done=Object.values(state.sessions).filter(x=>x&&x.completed&&x.programKind===kind&&Number(x.programWeek)===programWeek&&(kind!=='running'||(x.runProgram||'10k')===activeRun)).length;
+ let h='<div class="program-top"><div><div class="ey2">YOUR PROGRAM</div><h2>Training</h2></div><span class="pill">'+done+' / '+days+' Completed</span></div><div class="program-mode"><button class="'+(kind==='running'?'active':'')+'" onclick="selectProgramKind(\'running\')">Running</button><button class="'+(kind==='strength'?'active':'')+'" onclick="selectProgramKind(\'strength\')">Strength</button></div>';
+ if(kind==='running'){
+  h+='<label class="small">Active running program</label><select class="field program-dropdown" onchange="requestRunningProgramChange(this.value)"><option value="10k" '+(activeRun==='10k'?'selected':'')+'>10K Running · 10 weeks</option><option value="21k" '+(activeRun==='21k'?'selected':'')+'>21KM Running · 16 weeks</option><option value="none" '+(activeRun==='none'?'selected':'')+'>No running program</option></select>';
+  if(activeRun==='none')h+='<div class="card"><b>No active running program</b><p class="small">Running is optional. Your Strength program remains available independently.</p></div>';
+  else{
+   h+='<div class="program-progress"><span style="width:'+Math.min(100,done/days*100)+'%"></span></div><div class="row"><span class="muted">'+done+' / '+days+' Completed</span><b>Week '+(programWeek+1)+' of '+weeks+'</b></div>'+tabs;
+   if(activeRun==='21k'){const w=halfMarathonWeeks[programWeek];h+='<div class="run-hero"><div class="run-hero-art">21K<br>RUNNING</div><div class="run-week-intro"><b>21KM Running · Week '+(programWeek+1)+'</b><p>'+w.focus+' · '+w.total+' total running distance</p><small>'+w.note+'</small></div></div>';}
+   else h+='<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(programWeek+1)+'</b><p>Build endurance at a controlled effort.</p><small>10-week plan · Focus on endurance, not speed.</small></div></div>';
+   const labels=activeRun==='21k'?['Easy Run','Threshold Run','Long Run']:['Easy Run','Quality Run'];
+   for(let d=0;d<days;d++){const completed=Object.values(state.sessions).some(x=>x&&x.completed&&x.programKind==='running'&&Number(x.programWeek)===programWeek&&Number(x.workoutIndex)===d&&(x.runProgram||'10k')===activeRun);h+='<button class="program-workout" onclick="startProgramWorkout(\'running\','+d+')"><div class="program-thumb running-thumb">↗</div><div class="program-workout-title"><b>'+labels[d]+'</b><span>'+(completed?'Completed':'Start workout')+'</span><small>Week '+(programWeek+1)+'</small></div><span class="program-arrow">›</span></button>';}
   }
  }else{
-  const labels=['Easy Run','Quality Run'];
-  for(let d=0;d<2;d++){
-   const completed=Object.values(state.sessions).some(x=>x&&x.completed&&x.programKind==='running'&&Number(x.programWeek)===programWeek&&Number(x.workoutIndex)===d);
-   h+='<button class="program-workout" onclick="startProgramWorkout(\'running\','+d+')"><div class="program-thumb running-thumb">↗</div><div class="program-workout-title"><b>'+labels[d]+'</b><span>'+(completed?'Completed':'Start workout')+'</span><small>Week '+(programWeek+1)+' · '+(d===0?'Easy effort':'Quality session')+'</small></div><span class="program-arrow">›</span></button>';
-  }
+  h+='<div class="program-progress"><span style="width:'+Math.min(100,done/days*100)+'%"></span></div><div class="row"><span class="muted">'+done+' / '+days+' Completed</span><b>Week '+(programWeek+1)+' of '+weeks+'</b></div>'+tabs+'<div class="program-mode"><button class="'+(strengthModeChoice==='gym'?'active':'')+'" onclick="chooseProgramStrengthMode(\'gym\')">Gym</button><button class="'+(strengthModeChoice==='timeCrunch'?'active':'')+'" onclick="chooseProgramStrengthMode(\'timeCrunch\')">Time Crunch Gym</button></div>';
+  for(let d=0;d<3;d++){const completed=Object.values(state.sessions).some(x=>x&&x.completed&&x.programKind==='strength'&&Number(x.programWeek)===programWeek&&Number(x.workoutIndex)===d);const p=(strengthModeChoice==='timeCrunch'?strengthTimeCrunch:strength)[d];h+='<button class="program-workout" onclick="startProgramWorkout(\'strength\','+d+')"><div class="program-thumb strength-thumb">✦</div><div class="program-workout-title"><b>Day '+(d+1)+'</b><span>'+(completed?'Completed':'Start workout')+'</span><small>'+p.items.length+' exercises</small></div><span class="program-arrow">›</span></button>';}
  }
  document.getElementById('calendar').innerHTML=h;
 }
 function selectProgramKind(kind){programKind=kind;state.programSelection=kind;programWeek=0;save();calendar();}
+function requestRunningProgramChange(next){const current=state.runningProgram||'none';if(next===current){calendar();return;}const names={'10k':'10K Running','21k':'21KM Running','none':'No running program'};const msg=next==='none'?'Remove the active running program? Running is optional and Strength will remain available. Existing run logs will be kept.':'Switch the active running program from '+names[current]+' to '+names[next]+'? Only one running program can be active at a time. Existing run logs will be kept.';if(!confirm(msg)){calendar();return;}state.runningProgram=next;programWeek=0;state.programWeek=0;runningBrowseWeek=0;runningSelectedSession=0;runTracking=false;save();calendar();}
 function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?((state.runningProgram==='21k')?15:9):11,w));state.programWeek=programWeek;save();calendar();}
 function chooseProgramStrengthMode(mode){strengthModeChoice=mode;state.strengthModeChoice=mode;save();calendar();}
 function startProgramWorkout(kind,index){
  selected=iso(new Date());view=date(selected);
  const x=state.sessions[selected]||{};
- x.programKind=kind;x.programWeek=programWeek;x.workoutIndex=index;x.completed=false;
+ x.programKind=kind;x.programWeek=programWeek;x.workoutIndex=index;x.completed=false;if(kind==='running')x.runProgram=state.runningProgram||'10k';
  if(kind==='strength'){x.type='strength'+index;x.strengthMode=strengthModeChoice;state.schedule[String(date(selected).getDay())]='strength'+index;}
  else{x.type='run'+index;state.schedule[String(date(selected).getDay())]='run'+index;runningBrowseWeek=programWeek;runningSelectedSession=index;}
  state.sessions[selected]=x;save();
@@ -350,7 +387,7 @@ function finishStrength(di){
 let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){const x=state.sessions[selected]||{};runningBrowseWeek=Number.isInteger(x.programWeek)&&x.programKind==='running'?x.programWeek:weekFor(selected);runningSelectedSession=i;page('running');runningPage(i);}
 let runTracking=false,runFinishPrompt=false;
 function runSectionCard(section,si,wi,ri,ses){
- const key=wi+'-'+ri+'-'+si, saved=(ses.runRounds&&ses.runRounds[key])||[];
+ const key=((state.sessions[selected]||{}).runProgram==='21k'?'21k-':'')+wi+'-'+ri+'-'+si, saved=(ses.runRounds&&ses.runRounds[key])||[];
  const count=Math.max(Number(section.rounds)||1,saved.length||0);
  let rows='';
  for(let r=0;r<count;r++){
@@ -360,30 +397,25 @@ function runSectionCard(section,si,wi,ri,ses){
  return '<div class="run-section"><div class="run-section-head">'+section.title+'</div><div class="run-section-body"><p class="run-section-description">'+section.description+'</p><div class="run-prescription"><b>'+(section.target||section.duration)+'</b> @ '+section.mode+'</div><div class="run-table-head"><span>Round</span><span colspan="2">Time (min / sec)</span><span>Distance (m)</span><span>✓</span></div>'+rows+'<button class="run-add-round" onclick="addRunRound('+wi+','+ri+','+si+')">＋ Add round</button></div></div>';
 }
 function runningPage(force){
- const wi=runningBrowseWeek,i=Math.max(0,Math.min(sessionCount-1,force===undefined?runningSelectedSession:force)),ses=state.sessions[selected]||{},sections=runPlanDetails[wi*2+i]||[],started=!!(ses.runStarted&&ses.programKind==='running'&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
- runningSelectedSession=i;
- if(runTracking&&!started)runTracking=false;
- const intro='<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(wi+1)+'</b><p>'+ (i===0?'Easy Run · Build endurance at a comfortable effort.':'Quality Run · Build endurance and control your effort.')+'</p><small>10-week plan · Focus on endurance, not speed.</small></div></div>';
- const weeks='<div class="week-select">'+Array.from({length:10},(_,w)=>'<button class="'+(w===wi?'active':'')+'" onclick="browseRunWeek('+w+')">Week '+(w+1)+'</button>').join('')+'</div>';
- if(!runTracking){
-  const cards=sections.map((x,si)=>'<div class="run-section"><div class="run-section-head">'+x.title+'</div><div class="run-section-body"><p class="run-section-description">'+x.description+'</p><div class="run-prescription"><b>'+(x.target||x.duration)+'</b> @ '+x.mode+'</div></div></div>').join('');
-  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="page(\'calendar\')">‹</button><span class="run-program-name">Running · 10K</span><span class="run-week-count">Week '+(wi+1)+' of 10</span></div>'+weeks+intro+'<h3 class="run-session-title">'+(i===0?'Easy Run':'Quality Run')+'</h3>'+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Log Run</button>';
- }else{
-  const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');
-  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+(i===0?'Easy Run':'Quality Run')+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';
- }
+ const active=state.runningProgram||'none';if(active==='none'){document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="page(\'calendar\')">‹</button><span class="run-program-name">Running</span></div><div class="card"><b>No running program selected</b><p class="small">Running is optional. Choose a 10K or 21KM plan from Training when you are ready.</p><button class="primary" onclick="page(\'calendar\')">Choose a program</button></div>';return;}
+ const is21=active==='21k',weekCount=is21?16:10,sessionCount=is21?3:2,wi=runningBrowseWeek,i=Math.max(0,Math.min(sessionCount-1,force===undefined?runningSelectedSession:force)),ses=state.sessions[selected]||{},all=is21?halfMarathonDetails:runPlanDetails,sections=all[wi*sessionCount+i]||[],started=!!(ses.runStarted&&ses.programKind==='running'&&(ses.runProgram||'10k')===active&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
+ runningSelectedSession=i;if(runTracking&&!started)runTracking=false;const labels=is21?['Easy Run','Threshold Run','Long Run']:['Easy Run','Quality Run'],title=labels[i];
+ const weeks='<div class="week-select">'+Array.from({length:weekCount},(_,w)=>'<button class="'+(w===wi?'active':'')+'" onclick="browseRunWeek('+w+')">Week '+(w+1)+'</button>').join('')+'</div>';
+ const intro=is21?'<div class="run-hero"><div class="run-hero-art">21K<br>RUNNING</div><div class="run-week-intro"><b>21KM Running · Week '+(wi+1)+'</b><p>'+halfMarathonWeeks[wi].focus+' · '+halfMarathonWeeks[wi].total+' total running distance</p><small>'+halfMarathonWeeks[wi].note+'</small></div></div>':'<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(wi+1)+'</b><p>'+(i===0?'Easy Run · Build endurance at a comfortable effort.':'Quality Run · Build endurance and control your effort.')+'</p><small>10-week plan · Focus on endurance, not speed.</small></div></div>';
+ if(!runTracking){const cards=sections.map((x,si)=>'<div class="run-section"><div class="run-section-head">'+x.title+(x.rounds>1?' · Repeat '+x.rounds+'x':'')+'</div><div class="run-section-body"><p class="run-section-description">'+x.description+'</p><div class="run-prescription"><b>'+(x.target||x.duration)+'</b> @ '+x.mode+(x.rest?' · '+x.rest:'')+'</div></div></div>').join('');document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="page(\'calendar\')">‹</button><span class="run-program-name">Running · '+(is21?'21KM':'10K')+'</span><span class="run-week-count">Week '+(wi+1)+' of '+weekCount+'</span></div>'+weeks+intro+'<h3 class="run-session-title">'+title+'</h3>'+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Log Run</button>';}
+ else{const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+title+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';}
 }
 function beginRun(i){
  selected=iso(new Date());view=date(selected);
  const x=state.sessions[selected]||{};
- x.type='run'+i;x.programKind='running';x.programWeek=runningBrowseWeek;x.workoutIndex=i;x.runStarted=true;x.runStartedAt=new Date().toISOString();x.completed=false;
+ x.type='run'+i;x.programKind='running';x.runProgram=state.runningProgram||'10k';x.programWeek=runningBrowseWeek;x.workoutIndex=i;x.runStarted=true;x.runStartedAt=new Date().toISOString();x.completed=false;
  state.sessions[selected]=x;save();runningSelectedSession=i;runTracking=true;runFinishPrompt=false;runningPage(i);
 }
 function runningBackToDetails(){runTracking=false;runningPage(runningSelectedSession);}
 function browseRunWeek(w){runningBrowseWeek=Math.max(0,Math.min((state.runningProgram==='21k'?15:9),w));runTracking=false;runningPage(runningSelectedSession);}
 function chooseRun(i){runningSelectedSession=i;runTracking=false;runningPage(i);}
 function setRunRound(wi,ri,si,round,field,value){
- const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key][round]=ses.runRounds[key][round]||{};ses.runRounds[key][round][field]=value;state.sessions[selected]=ses;save();
+ const key=((state.sessions[selected]||{}).runProgram==='21k'?'21k-':'')+wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key][round]=ses.runRounds[key][round]||{};ses.runRounds[key][round][field]=value;state.sessions[selected]=ses;save();
 }
 function toggleRunRound(wi,ri,si,round){const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key][round]=ses.runRounds[key][round]||{};ses.runRounds[key][round].done=!ses.runRounds[key][round].done;state.sessions[selected]=ses;save();runningPage(runningSelectedSession);}
 function addRunRound(wi,ri,si){const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key].push({});state.sessions[selected]=ses;save();runningPage(runningSelectedSession);}
