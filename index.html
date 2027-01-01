@@ -157,7 +157,7 @@ const runPlanDetails=[
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Tempo Run',description:'Run 3 km at RPE 6, walk for 90 seconds, then complete 2 km at RPE 6–7.',target:'3 km · RPE 6',mode:'RUN',rounds:1},
- {title:'Tempo Run · Block 2',description:'Segundo bloque a esfuerzo moderadamente fuerte (RPE 6–7).',target:'2 km · RPE 6–7',mode:'RUN',rounds:1},
+ {title:'Tempo Run · Block 2',description:'Second block at a moderately hard effort (RPE 6–7).',target:'2 km · RPE 6–7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
@@ -458,7 +458,7 @@ function runSectionCard(section,si,wi,ri,ses){
  let rows='';
  for(let r=0;r<count;r++){
   const v=saved[r]||{};
-  rows+='<div class="run-round-row"><span>Round '+(r+1)+'</span><input aria-label="Minutos" inputmode="numeric" placeholder="min" value="'+(v.min||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'min\',this.value)"><input aria-label="Segundos" inputmode="numeric" placeholder="sec" value="'+(v.sec||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'sec\',this.value)"><input aria-label="Distancia en metros" inputmode="decimal" placeholder="m" value="'+(v.distance||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'distance\',this.value)"><button class="run-round-done" onclick="toggleRunRound('+wi+','+ri+','+si+','+r+')">'+(v.done?'✓':'○')+'</button></div>';
+  rows+='<div class="run-round-row"><span>Round '+(r+1)+'</span><input aria-label="Minutes" inputmode="numeric" placeholder="min" value="'+(v.min||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'min\',this.value)"><input aria-label="Seconds" inputmode="numeric" placeholder="sec" value="'+(v.sec||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'sec\',this.value)"><input aria-label="Distance in meters" inputmode="decimal" placeholder="m" value="'+(v.distance||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'distance\',this.value)"><button class="run-round-done" onclick="toggleRunRound('+wi+','+ri+','+si+','+r+')">'+(v.done?'✓':'○')+'</button></div>';
  }
  return '<div class="run-section"><div class="run-section-head">'+section.title+'</div><div class="run-section-body"><p class="run-section-description">'+section.description+'</p><div class="run-prescription"><b>'+(section.target||section.duration)+'</b> @ '+section.mode+'</div><div class="run-table-head"><span>Round</span><span colspan="2">Time (min / sec)</span><span>Distance (m)</span><span>✓</span></div>'+rows+'<button class="run-add-round" onclick="addRunRound('+wi+','+ri+','+si+')">＋ Add round</button></div></div>';
 }
