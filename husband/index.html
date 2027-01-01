@@ -128,9 +128,10 @@ function exerciseChoice(di,ei){const id=di+'-'+ei,ses=state.sessions[selected]||
 function exerciseOptions(di,ei){const current=activeStrength(di).items[ei],catalog=(strength[di]&&strength[di].items[ei])||current,all=[current[0],catalog[0]].concat(catalog[4]||[]);return [...new Set(all)];}
 function exerciseHistory(name,legacy){const k='ex:'+name;const entries=Object.entries(state.sessions).filter(([d,x])=>x.exercises&&((x.exercises[k]&&x.exercises[k].some(v=>v.w||v.r))||(name===strength[0].items[0][0]&&x.exercises[legacy]))).sort((a,b)=>a[0].localeCompare(b[0]));return entries.slice(-5).reverse().map(([d,x])=>{const vals=x.exercises[k]||x.exercises[legacy]||[];return '<div class="histrow">'+date(d).toLocaleDateString('es',{day:'numeric',month:'short'})+' · '+vals.map(v=>v.w?v.w+' kg × '+(v.r||'—'):'—').join(' · ')+'</div>';}).join('');}
 function strengthSuperset(di,ei,mode){
- if(mode!=='timeCrunch')return '';
- if(di===0){if(ei===1)return 'A';if(ei===3)return 'B';}
- if(di===2){if(ei===1)return 'A';if(ei===3)return 'B';}
+ // Strengthinus pairs exercises 2+3 as Superset A and 4+5 as Superset B.
+ // The pairings are the same in Gym normal and Time Crunch; only the exercises differ.
+ if(ei===1||ei===2)return 'A';
+ if(ei===3||ei===4)return 'B';
  return '';
 }
 function strengthPage(force){
