@@ -228,6 +228,7 @@ function buildHalfMarathonDetails(){
   ts.push({title:'Cool Down',description:t[3]+'KM Cool Down',target:t[3]+' km',mode:'RUN',rounds:1});
   out.push(ts);
   const ls=[{title:'Warm Up',description:'Light jog/walk for 5–10 minutes to prepare for the run.',duration:'5 min',mode:'JOG/WALK',rounds:1},{title:'Long Run',description:l[2],target:l[0]+' km'+(l[1]?' · RPE '+l[1]:''),mode:'RUN',rounds:1}];
+  if(l[3])ls.push({title:'Finish Strong',description:'Finish the final '+l[3]+' at a faster, controlled effort (RPE '+(l[4]||'7')+').',target:l[3]+' · RPE '+(l[4]||'7'),mode:'RUN',rounds:1});
   ls.push({title:'Cool Down',description:'Cool-down for recovery: 5–10 min walk + stretching.',duration:'5 min',mode:'WALK',rounds:1});
   out.push(ls);
  });
@@ -344,13 +345,13 @@ const tenKWeekFocus=['Start Strong','Building Habits','Keep It Easy','Introduce 
 function runningProgramOverviewHTML(){
  return '<div class="card" style="margin:12px 0"><b>Running Program Overviews</b>'+Object.values(runningProgramOverviews).map(p=>'<div style="padding:12px 0;border-top:1px solid #e5eeee"><b>'+p.title+'</b><p class="small muted">'+p.subtitle+'</p><p>'+p.body+'</p><b class="small">This Program Includes</b><ul>'+p.includes.map(x=>'<li>'+x+'</li>').join('')+'</ul><b class="small">Effort Level Guide</b><p class="small">'+p.effort+'</p></div>').join('')+'</div>';
 }
-function runningWorkoutIntroHTML(active,wi){
- let title='',body='',total='';
- if(active==='5k'){const w=fiveKWeeks[wi];title='Week '+(wi+1)+': '+w.focus;body=w.intro;}
- else if(active==='10k'){title='Week '+(wi+1)+': '+tenKWeekFocus[wi];body='Throughout this entire 10 week program, think and adapt your mindset towards ENDURANCE training. The goal is to build time on feet with slow and easy runs, not chase pace. It is very easy to get disheartened with pace on longer runs, but the goal is distance over time. Focusing on speed and distance all at once may lead to injury. Keep the word endurance in mind.';}
- else if(active==='21k'){const w=halfMarathonWeeks[wi];title='Week '+(wi+1)+': '+w.focus;body=w.note;total=w.total+' total running distance';}
- else{const w=marathonWeeks[wi];title='Week '+(wi+1)+(wi===19?': Race Week':'');total=w.total==='Race Week'?'Race Week':w.total+' total running distance';body=wi===19?'Race week: reduce training load, complete the tune-up sessions, and prepare for the 42.2KM marathon.':([3,7,15].includes(wi)?'This is a deload week. Reduce effort, recover and absorb the training completed so far.':'Build aerobic endurance through consistent easy running, controlled quality work and a gradually longer long run. Keep the effort sustainable and avoid chasing pace.');}
- return '<div class="run-week-intro" style="margin:12px 0 16px;padding:16px;border-radius:14px;background:#f2fbfa"><b>'+title+'</b>'+(total?'<p class="small">'+total+'</p>':'')+'<p>'+body+'</p></div>';
+function runningWorkoutIntroHTML(active,wi,ri){
+ let title='',body='',total='',daily='';
+ if(active==='5k'){const w=fiveKWeeks[wi];title='Week '+(wi+1)+': '+w.focus;body=w.intro;daily=ri===0?w.easy:w.quality;}
+ else if(active==='10k'){title='Week '+(wi+1)+': '+tenKWeekFocus[wi];body='Throughout this 10-week program, focus on ENDURANCE: build time on your feet with controlled, comfortable running rather than chasing pace. Distance over time is the goal. Increasing speed and distance together can increase injury risk, so keep the effort appropriate to the prescribed RPE.';const d=runPlanDetails[wi*2+ri]||[];daily=d.filter(x=>!['Warm Up','Cool Down'].includes(x.title)).map(x=>x.description).join(' ');}
+ else if(active==='21k'){const w=halfMarathonWeeks[wi];title='Week '+(wi+1)+': '+w.focus;body=w.note;total=w.total+' total running distance';const d=halfMarathonDetails[wi*3+ri]||[];daily=d.filter(x=>!['Warm Up','Cool Down'].includes(x.title)).map(x=>x.description).join(' ');}
+ else{const w=marathonWeeks[wi];title='Week '+(wi+1)+(wi===19?': Race Week':'');total=w.total==='Race Week'?'Race Week':w.total+' total running distance';body=wi===19?'Race week: reduce training load, complete the tune-up sessions, and prepare for the 42.2KM marathon.':([3,7,15].includes(wi)?'This is a deload week. Reduce effort, recover and absorb the training completed so far.':'Build aerobic endurance through consistent easy running, controlled quality work and a gradually longer long run. Keep the effort sustainable and avoid chasing pace.');const d=marathonDetails[wi*3+ri]||[];daily=d.filter(x=>!['Warm Up','Cool Down'].includes(x.title)).map(x=>x.description+' '+(x.target||'')).join(' ');}
+ return '<div class="run-week-intro" style="margin:12px 0 16px;padding:16px;border-radius:14px;background:#f2fbfa"><b>'+title+'</b>'+(total?'<p class="small">'+total+'</p>':'')+'<p>'+body+'</p>'+(daily?'<div style="border-top:1px solid #dcefed;margin-top:12px;padding-top:12px"><b>'+(ri===0?'This workout':'Session details')+'</b><p>'+daily+'</p></div>':'')+'</div>';
 }
 
 let programKind=state.programSelection==='strength'?'strength':'running',programWeek=Number.isInteger(state.programWeek)?state.programWeek:0,strengthModeChoice=state.strengthModeChoice||'gym';
@@ -520,7 +521,7 @@ function runningPage(force){
  const wi=Math.max(0,Math.min(cfg.weeks-1,runningBrowseWeek)),i=Math.max(0,Math.min(cfg.count-1,force===undefined?runningSelectedSession:force)),sections=cfg.all[wi*cfg.count+i]||[],ses=state.sessions[selected]||{},title=active==='42k'?marathonWeeks[wi].sessions[i][0]:cfg.labels[i];
  runningBrowseWeek=wi;runningSelectedSession=i;const started=!!(ses.runStarted&&ses.programKind==='running'&&(ses.runProgram||'10k')===active&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
  if(runTracking&&!started)runTracking=false;
- if(!runTracking){const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="page(\'calendar\')">‹ Back to Week '+(wi+1)+'</button><div class="run-topbar"><span class="run-program-name">'+title+'</span><span class="run-week-count">Week '+(wi+1)+' of '+cfg.weeks+'</span></div>'+runningWorkoutIntroHTML(active,wi)+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Start Workout</button>';}
+ if(!runTracking){const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="page(\'calendar\')">‹ Back to Week '+(wi+1)+'</button><div class="run-topbar"><span class="run-program-name">'+title+'</span><span class="run-week-count">Week '+(wi+1)+' of '+cfg.weeks+'</span></div>'+runningWorkoutIntroHTML(active,wi,i)+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Start Workout</button>';}
  else{const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="runningBackToDetails()">‹ Back to Workout</button><div class="run-topbar"><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+title+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish Run</button>';}
 }
 function beginRun(i){
