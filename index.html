@@ -251,7 +251,7 @@ function buildFiveKDetails(){
   const cool={title:'Cool Down',description:'Walk easily and stretch to support recovery.',duration:'5–10 min',mode:'WALK',rounds:1};
   let main;
   if(wi===0)main=si===0?{title:'Easy Run',description:w.easy,target:'1 min @ WALK · 1 min @ JOG (RPE 5)',mode:'RUN / WALK',rounds:4}:{title:'Interval Work',description:w.quality,target:'1 min @ WALK · 1 min @ JOG (RPE 5)',mode:'RUN / WALK',rounds:4};
-  else if(wi===1)main={title:si===0?'Easy Run':'Interval Work',description:si===0?w.easy:w.quality,target:'1 min @ JOG (RPE 6–7)',mode:'JOG',rounds:4,rest:'2 min WALK'};
+  else if(wi===1)main=si===0?{title:'Easy Run',description:w.easy,target:'Easy conversational effort',mode:'RUN / WALK',rounds:1}:{title:'Interval Work',description:w.quality,target:'1 min @ JOG (RPE 6–7)',mode:'JOG',rounds:4,rest:'2 min WALK'};
   else if(wi===2)main={title:si===0?'Easy Run':'Interval Work',description:si===0?w.easy:w.quality,target:si===0?'90 sec @ JOG (RPE 5)':'3 min @ JOG (RPE 6)',mode:'JOG',rounds:si===0?5:3,rest:si===0?'1 min WALK':'90 sec WALK'};
   else if(wi===3)main={title:si===0?'Easy Run':'Tempo Run',description:si===0?w.easy:w.quality,target:si===0?'2 min @ JOG (RPE 5)':'2 min @ JOG (RPE 5) · 1 min @ JOG (RPE 7)',mode:'JOG',rounds:4,rest:si===0?'1 min WALK':'90 sec WALK'};
   else if(wi===4)main={title:si===0?'Easy Run':'Progressive Run',description:si===0?w.easy:w.quality,target:si===0?'10–12 min continuous @ JOG (RPE 4–5)':'3 min @ RPE 5 · 3 min @ RPE 6 · 3 min @ RPE 7',mode:'JOG',rounds:1,rest:si===0?'':'60 sec WALK between efforts'};
