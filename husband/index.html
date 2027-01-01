@@ -400,7 +400,7 @@ function goToday(){selected=iso(new Date());view=new Date();calendar();}
 function shift(n){view.setDate(view.getDate()+n*7);calendar();}
 function selectDay(s){selected=s;view=date(s);calendar();}
 function schedule(k,v){if(v==='rest'){delete state.schedule[k];}else{state.schedule[k]=v;}save();calendar();}
-function openStrength(i){page('strength');strengthPage(i);}
+function openStrength(i){const x=state.sessions[selected]||{};if(!x.completed){x.workoutStartedAt=x.workoutStartedAt||new Date().toISOString();x.programKind='strength';x.type='strength'+i;x.workoutIndex=i;state.sessions[selected]=x;save();}page('strength');strengthPage(i);}
 function activeStrength(di){const ses=state.sessions[selected]||{};return ses.strengthMode==='timeCrunch'?strengthTimeCrunch[di]:strength[di];}
 function exerciseChoice(di,ei){const id=di+'-'+ei,ses=state.sessions[selected]||{},items=activeStrength(di).items;return (ses.exerciseOverrides&&ses.exerciseOverrides[id])||(state.permanentExercises&&state.permanentExercises[id])||((state.blockExercises&&state.blockExercises[strengthBlockInfo(selected).block+'-'+di+'-'+ei])||items[ei][0]);}
 function exerciseOptions(di,ei){const current=activeStrength(di).items[ei],catalog=(strength[di]&&strength[di].items[ei])||current,all=[current[0],catalog[0]].concat(catalog[4]||[]);return [...new Set(all)];}
@@ -423,12 +423,25 @@ let strengthCollapsed={},currentStrengthDay=0;
 function toggleStrengthSection(key){strengthCollapsed[key]=!strengthCollapsed[key];strengthPage(currentStrengthDay);}
 function showExerciseDetails(di,ei){const name=exerciseChoice(di,ei),description=strengthExerciseDetails[name]||'Use a controlled range of motion, brace your trunk and keep the working joints aligned. Move without momentum, maintain a comfortable range and stop if you feel pain. The original recordings did not show exercise-specific written instructions for this movement.';const box=document.createElement('div');box.className='details-overlay';box.id='exerciseDetailsOverlay';box.innerHTML='<div class="details-sheet"><div class="row"><span class="details-kicker">Exercise details</span><button class="sec" onclick="closeExerciseDetails()">✕</button></div><h2>'+escapeHtml(name)+'</h2><h3>Instructions</h3><p>'+escapeHtml(description)+'</p><button class="details-close" onclick="closeExerciseDetails()">Close</button></div>';document.body.appendChild(box);}
 function closeExerciseDetails(){const el=document.getElementById('exerciseDetailsOverlay');if(el)el.remove();}
+function inProgressWorkoutCard(){
+ const candidates=Object.entries(state.sessions||{}).filter(([d,x])=>x&&!x.completed&&x.workoutStartedAt);
+ if(!candidates.length)return '';
+ const [d,x]=candidates.sort((a,b)=>String(b[1].workoutStartedAt).localeCompare(String(a[1].workoutStartedAt)))[0];
+ const isRun=(x.programKind==='running'||String(x.type||'').startsWith('run'));
+ const title=isRun?'Running · '+(x.type==='run1'?'Quality Run':'Easy Run'):'Strength · Day '+(Number(x.workoutIndex||0)+1);
+ return '<div class="card" style="border:1px solid #27aa9f;background:#f0fbf9;margin:12px 0"><div class="row" style="justify-content:space-between;align-items:center"><b>In Progress</b><span class="badge">● ACTIVE</span></div><h3 style="margin:8px 0 4px">'+title+'</h3><p class="small" style="margin:0 0 10px">'+date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · Your workout is saved as you go.</p><button class="primary" style="width:100%" onclick="resumeWorkout(\''+d+'\')">Continue workout →</button></div>';
+}
+function resumeWorkout(d){
+ selected=d;view=date(d);const x=state.sessions[d]||{},isRun=x.programKind==='running'||String(x.type||'').startsWith('run');
+ if(isRun){runningBrowseWeek=Number(x.programWeek)||0;runningSelectedSession=Number(x.workoutIndex)||0;runTracking=!!x.runStarted;page('running');runningPage(runningSelectedSession);}
+ else{page('strength');strengthPage(Number(x.workoutIndex)||0);}
+}
 function strengthPage(force){
  const t=type(selected),di=force===undefined?(t==='strength2'?2:t==='strength1'?1:0):force;
  currentStrengthDay=di;
  const ses=state.sessions[selected]||{},bi=strengthBlockInfo(selected),mode=ses.strengthMode||'timeCrunch';
  const program=activeStrength(di),baseSets=mode==='gym'?3:2;
- let h='<div class="ey2">STRENGTH WORKOUT</div><h2>'+program.name+'</h2>'+
+ let h='<div class="ey2">STRENGTH WORKOUT</div><h2>'+program.name+'</h2>'+inProgressWorkoutCard()+
  '<div class="card"><b>Workout mode</b><p class="small">Gym mode starts with 3 sets; Time Crunch starts with 2. You can add sets to any exercise.</p>'+
  '<div class="row" style="gap:8px;margin-top:10px"><button class="'+(mode==='gym'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'gym\')">Gym normal · 3 sets</button><button class="'+(mode==='timeCrunch'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'timeCrunch\')">Time Crunch · 2 sets</button></div></div>'+
  '<div class="card"><b>'+bi.name+'</b><p class="muted">Maintain good form and record the reps and weight for each set.</p></div>'+
@@ -503,7 +516,7 @@ function finishStrength(di){
  if(!rows.length){alert('Add at least one completed set before saving this workout.');return;}
  const x=state.sessions[selected]||{};x.completed=true;x.type='strength'+di;x.programKind='strength';x.workoutIndex=di;if(!Number.isInteger(x.programWeek))x.programWeek=strengthWeekFor(selected);state.sessions[selected]=x;save();page('calendar');
 }
-let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){runningBrowseWeek=programWeek;runningSelectedSession=i;runTracking=false;page('running');runningPage(i);}
+let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){runningBrowseWeek=programWeek;runningSelectedSession=i;runTracking=false;const x=state.sessions[selected]||{};if(!x.completed){x.workoutStartedAt=x.workoutStartedAt||new Date().toISOString();x.programKind='running';x.type='run'+i;x.workoutIndex=i;state.sessions[selected]=x;save();}page('running');runningPage(i);}
 let runTracking=false,runFinishPrompt=false;
 function runSectionCard(section,si,wi,ri,ses){
  const key=runRoundKey(wi,ri,si), saved=(ses.runRounds&&ses.runRounds[key])||[];
@@ -521,7 +534,7 @@ function runningPage(force){
  const wi=Math.max(0,Math.min(cfg.weeks-1,runningBrowseWeek)),i=Math.max(0,Math.min(cfg.count-1,force===undefined?runningSelectedSession:force)),sections=cfg.all[wi*cfg.count+i]||[],ses=state.sessions[selected]||{},title=active==='42k'?marathonWeeks[wi].sessions[i][0]:cfg.labels[i];
  runningBrowseWeek=wi;runningSelectedSession=i;const started=!!(ses.runStarted&&ses.programKind==='running'&&(ses.runProgram||'10k')===active&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
  if(runTracking&&!started)runTracking=false;
- if(!runTracking){const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="page(\'calendar\')">‹ Back to Week '+(wi+1)+'</button><div class="run-topbar"><span class="run-program-name">'+title+'</span><span class="run-week-count">Week '+(wi+1)+' of '+cfg.weeks+'</span></div>'+runningWorkoutIntroHTML(active,wi,i)+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Start Workout</button>';}
+ if(!runTracking){const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML=inProgressWorkoutCard()+'<button class="run-detail-back" onclick="page(\'calendar\')">‹ Back to Week '+(wi+1)+'</button><div class="run-topbar"><span class="run-program-name">'+title+'</span><span class="run-week-count">Week '+(wi+1)+' of '+cfg.weeks+'</span></div>'+runningWorkoutIntroHTML(active,wi,i)+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Start Workout</button>';}
  else{const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="runningBackToDetails()">‹ Back to Workout</button><div class="run-topbar"><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+title+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish Run</button>';}
 }
 function beginRun(i){
