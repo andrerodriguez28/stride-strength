@@ -292,7 +292,7 @@ function strengthPage(force){
   const targets=Array.isArray(e[1])?e[1]:String(e[1]||'—').split('/').map(x=>x.trim());
   const count=Math.max(baseSets,(ses.setCounts&&ses.setCounts[k])||0,vals.length);
   h+='<div class="exercise"><div class="exercise-title"><div><h3>'+name+'</h3><div class="meta">'+(e[2]?'Tempo: '+e[2]:'')+(e[3]?' · Rest '+e[3]:'')+'</div></div><span class="exercise-chevron">⌃</span></div>'+
-  '<div class="exercise-actions"><label class="small">Change exercise</label><select class="field" onchange="stageExercise('+di+','+ei+',this.value)">'+options.map(o=>'<option value="'+escapeHtml(o)+'" '+(o===name?'selected':'')+'>'+escapeHtml(o)+'</option>').join('')+'</select><button class="sec" onclick="skipExercise('+di+','+ei+')">'+(skipped?'Deshacer skip':'Skip hoy')+'</button></div>';
+  '<div class="exercise-actions"><label class="small">Change exercise</label><select class="field" onchange="stageExercise('+di+','+ei+',this.value)">'+options.map(o=>'<option value="'+escapeHtml(o)+'" '+(o===name?'selected':'')+'>'+escapeHtml(o)+'</option>').join('')+'</select><button class="sec" onclick="skipExercise('+di+','+ei+')">'+(skipped?'Undo skip':'Skip exercise')+'</button></div>';
   if(!skipped){
    h+='<div class="set-head"><span>Sets</span><span>Reps</span><span>Weight</span><span></span></div>';
    for(let j=0;j<count;j++){
@@ -329,7 +329,24 @@ function escapeHtml(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;
 function toggleExerciseNote(di,ei){const box=document.getElementById('exercise-note-'+di+'-'+ei);if(!box)return;const hidden=box.classList.toggle('hidden');const btn=box.previousElementSibling;if(btn)btn.textContent=hidden?'＋ Add note':'Hide note';}
 function saveExerciseNote(di,ei,v){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.exerciseNotes=x.exerciseNotes||{};x.exerciseNotes[k]=v;state.sessions[selected]=x;save();const box=document.getElementById('exercise-note-'+di+'-'+ei),btn=box&&box.previousElementSibling;if(btn)btn.textContent=v?'Edit note':'＋ Add note';}
 function note(v){const x=state.sessions[selected]||{};x.note=v;state.sessions[selected]=x;save();}
-function finishStrength(di){const x=state.sessions[selected]||{};x.completed=true;x.type='strength'+di;x.programKind='strength';x.workoutIndex=di;if(!Number.isInteger(x.programWeek))x.programWeek=strengthWeekFor(selected);state.sessions[selected]=x;save();page('calendar');}
+function finishStrength(di){
+ const rows=[...document.querySelectorAll('#strength .strength-set')];
+ const missing=[];
+ rows.forEach(row=>{
+  const inputs=row.querySelectorAll('input');
+  if(inputs.length<2)return;
+  if(!inputs[0].value.trim())missing.push({row,field:0});
+  if(!inputs[1].value.trim())missing.push({row,field:1});
+ });
+ if(missing.length){
+  const first=missing[0],input=first.row.querySelectorAll('input')[first.field];
+  alert('Workout not saved. Complete both Reps and Weight for every set, or skip the exercise.');
+  if(input){input.focus();input.scrollIntoView({behavior:'smooth',block:'center'});}
+  return;
+ }
+ if(!rows.length){alert('Add at least one completed set before saving this workout.');return;}
+ const x=state.sessions[selected]||{};x.completed=true;x.type='strength'+di;x.programKind='strength';x.workoutIndex=di;if(!Number.isInteger(x.programWeek))x.programWeek=strengthWeekFor(selected);state.sessions[selected]=x;save();page('calendar');
+}
 let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){const x=state.sessions[selected]||{};runningBrowseWeek=Number.isInteger(x.programWeek)&&x.programKind==='running'?x.programWeek:weekFor(selected);runningSelectedSession=i;page('running');runningPage(i);}
 let runTracking=false,runFinishPrompt=false;
 function runSectionCard(section,si,wi,ri,ses){
@@ -353,7 +370,7 @@ function runningPage(force){
   document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="page(\'calendar\')">‹</button><span class="run-program-name">Running · 10K</span><span class="run-week-count">Week '+(wi+1)+' of 10</span></div>'+weeks+intro+'<h3 class="run-session-title">'+(i===0?'Easy Run':'Quality Run')+'</h3>'+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Log Run</button>';
  }else{
   const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');
-  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><div class="run-tabs"><button class="active">Tracking</button><button onclick="alert(\'Apple Health requires an additional integration.\')">Apple Health</button></div></div><div class="run-tracking-heading"><b>'+(i===0?'Easy Run':'Quality Run')+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';
+  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+(i===0?'Easy Run':'Quality Run')+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';
  }
 }
 function beginRun(i){
