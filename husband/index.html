@@ -575,13 +575,33 @@ function runningPage(force){
  runningBrowseWeek=wi;runningSelectedSession=i;const started=!!(ses.runStarted&&ses.programKind==='running'&&(ses.runProgram||'10k')===active&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
  if(runTracking&&!started)runTracking=false;
  if(!runTracking){const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="page(\'calendar\')">‹ Back to Week '+(wi+1)+'</button><div class="run-topbar"><span class="run-program-name">'+title+'</span><span class="run-week-count">Week '+(wi+1)+' of '+cfg.weeks+'</span></div>'+runningWorkoutIntroHTML(active,wi,i)+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Start Workout</button>';}
- else{const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="requestWorkoutExit()">‹ Back</button><div class="run-topbar"><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+title+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish Run</button>';}
+ else{const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');document.getElementById('running').innerHTML='<button class="run-detail-back" onclick="requestRunningWorkoutExit()">‹ Back</button><div class="run-topbar"><span class="run-program-name">Workout tracking</span></div><div class="run-tracking-heading"><b>'+title+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish Run</button>';}
 }
 function beginRun(i){
  selected=iso(new Date());view=date(selected);
  const x=state.sessions[selected]||{};
  x.type='run'+i;x.programKind='running';x.runProgram=state.runningProgram||'10k';x.programWeek=runningBrowseWeek;x.workoutIndex=i;x.runStarted=true;x.runStartedAt=new Date().toISOString();x.workoutStartedAt=x.workoutStartedAt||x.runStartedAt;x.completed=false;
  state.sessions[selected]=x;save();runningSelectedSession=i;runTracking=true;runFinishPrompt=false;runningPage(i);
+}
+function requestRunningWorkoutExit(){
+ if(document.getElementById('workoutExitOverlay'))return;
+ const box=document.createElement('div');box.className='workout-exit-overlay';box.id='workoutExitOverlay';
+ box.innerHTML='<div class="workout-exit-box"><h3>Save Progress?</h3><p>Your running workout will be saved so you can resume it later.</p><button class="primary" onclick="saveRunningWorkoutForLater()">Save for later</button><button class="sec" onclick="discardRunningWorkout()">Discard workout</button></div>';
+ document.body.appendChild(box);
+}
+function saveRunningWorkoutForLater(){
+ const x=state.sessions[selected]||{};
+ x.completed=false;x.runStarted=true;
+ state.sessions[selected]=x;save();
+ const el=document.getElementById('workoutExitOverlay');if(el)el.remove();
+ runTracking=false;runFinishPrompt=false;page('calendar');
+}
+function discardRunningWorkout(){
+ const x=state.sessions&&state.sessions[selected];
+ if(x&&x.programKind==='running'&&(x.runProgram||'10k')===(state.runningProgram||'10k')&&Number(x.programWeek)===runningBrowseWeek&&Number(x.workoutIndex)===runningSelectedSession)delete state.sessions[selected];
+ save();
+ const el=document.getElementById('workoutExitOverlay');if(el)el.remove();
+ runTracking=false;runFinishPrompt=false;page('calendar');
 }
 function runningBackToDetails(){runTracking=false;runningPage(runningSelectedSession);}
 function browseRunWeek(w){runningBrowseWeek=Math.max(0,Math.min((({ '5k':7,'10k':9,'21k':15,'42k':19 }[state.runningProgram]??9)),w));runTracking=false;runningPage(runningSelectedSession);}
