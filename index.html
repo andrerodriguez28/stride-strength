@@ -77,12 +77,12 @@ const plan=[
 ['Easy Run · 4 × 600 m (RPE 5), caminar 90 s entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · 4 × 800 m (RPE 6–7), caminar 2 min entre repeticiones. Calentar y enfriar 5–10 min.'],
 ['Easy Run · 5 × 800 m (RPE 5), caminar 90 s entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · 3 × 1 km (RPE 6), caminar 90 s entre repeticiones. Calentar y enfriar 5–10 min.'],
 ['Easy Run · 3 × 1 km (RPE 5), caminar 1 min entre repeticiones. Calentamiento y enfriamiento 5–10 min.','Quality Run · Tempo: 4 × [1 km (RPE 6), caminar 90 s, 800 m más rápido (RPE 7), caminar 90 s]. Calentar y enfriar 5–10 min.'],
-['Easy Run · 2 km continuos (RPE 5–6). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Progressive: 1 km RPE 5 + 1 km RPE 6 + 1 km RPE 7; caminar 90 s entre bloques. Repetir si te sientes bien. Calentar y enfriar 5–10 min.'],
-['Easy Run · 2,5 km continuos (RPE 4–5). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Threshold: 2 × 2 km (RPE 6), caminar 120 s entre bloques. Calentar y enfriar 5–10 min.'],
-['Easy Run · 3 km continuos (RPE 4–5). Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Tempo: 3 km (RPE 6) + caminar 90 s + 2 km (RPE 6–7). Calentar y enfriar 5–10 min.'],
-['Easy Run · 4 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Distance work: 3 km + 2 km + 1 km (RPE 5–7), caminar 90 s entre bloques. Calentar y enfriar 5–10 min.'],
-['Easy Run · 5 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · 4 km (RPE 5–7) + caminar 90 s + 3 km (RPE 5–7). Calentar y enfriar 5–10 min.'],
-['Easy Run · 6 km continuos (RPE 5–6), ritmo constante. Calentamiento 5 min; enfriamiento 5 min caminando.','Quality Run · Sustained 10KM: correr 10 km (RPE 5–7). Se permiten pausas caminando si hace falta; busca un esfuerzo constante y termina fuerte. Calentar y enfriar 5–10 min.']
+['Easy Run · 2 km continuos (RPE 5–6). Warm-up 5 min; cool-down 5 min walking.','Quality Run · Progressive: 1 km RPE 5 + 1 km RPE 6 + 1 km RPE 7; caminar 90 s entre bloques. Repetir si te sientes bien. Calentar y enfriar 5–10 min.'],
+['Easy Run · 2,5 km continuos (RPE 4–5). Warm-up 5 min; cool-down 5 min walking.','Quality Run · Threshold: 2 × 2 km (RPE 6), caminar 120 s entre bloques. Calentar y enfriar 5–10 min.'],
+['Easy Run · 3 km continuos (RPE 4–5). Warm-up 5 min; cool-down 5 min walking.','Quality Run · Tempo: 3 km (RPE 6) + caminar 90 s + 2 km (RPE 6–7). Calentar y enfriar 5–10 min.'],
+['Easy Run · 4 km continuos (RPE 5–6), ritmo constante. Warm-up 5 min; cool-down 5 min walking.','Quality Run · Distance work: 3 km + 2 km + 1 km (RPE 5–7), caminar 90 s entre bloques. Calentar y enfriar 5–10 min.'],
+['Easy Run · 5 km continuos (RPE 5–6), ritmo constante. Warm-up 5 min; cool-down 5 min walking.','Quality Run · 4 km (RPE 5–7) + caminar 90 s + 3 km (RPE 5–7). Calentar y enfriar 5–10 min.'],
+['Easy Run · 6 km continuos (RPE 5–6), ritmo constante. Warm-up 5 min; cool-down 5 min walking.','Quality Run · Sustained 10KM: correr 10 km (RPE 5–7). Se permiten pausas caminando si hace falta; busca un esfuerzo constante y termina fuerte. Calentar y enfriar 5–10 min.']
 ];
 const runPlanDetails=[
 [
@@ -103,7 +103,7 @@ const runPlanDetails=[
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Quality Run',description:'Corre cada repetición a un esfuerzo moderado-alto (RPE 6–7). Camina 2 minutos entre repeticiones.',target:'800 m · RPE 6–7',mode:'RUN',rounds:4},
+ {title:'Quality Run',description:'Run each repetition at a moderately hard effort (RPE 6–7). Walk for 2 minutes between repetitions.',target:'800 m · RPE 6–7',mode:'RUN',rounds:4},
  {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
@@ -130,68 +130,68 @@ const runPlanDetails=[
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Continuous run at a comfortable effort (RPE 5–6).',target:'2 km · RPE 5–6',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Progressive Run',description:'Gradually increase your effort: start at RPE 5, move to RPE 6, and finish at RPE 7. Walk for 90 seconds between blocks. Repeat the sequence if you feel good.',target:'1 km · RPE 5',mode:'RUN',rounds:1},
  {title:'Progressive Run · Block 2',description:'Second kilometre: increase to RPE 6.',target:'1 km · RPE 6',mode:'RUN',rounds:1},
  {title:'Progressive Run · Block 3',description:'Third kilometre: finish at RPE 7.',target:'1 km · RPE 7',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua a esfuerzo cómodo (RPE 4–5).',target:'2.5 km · RPE 4–5',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Easy Run',description:'Continuous run at a comfortable effort (RPE 4–5).',target:'2.5 km · RPE 4–5',mode:'RUN',rounds:1},
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Threshold Run',description:'Run 2 km at RPE 6. Walk for 120 seconds before repeating.',target:'2 km · RPE 6',mode:'RUN',rounds:2},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Continuous run at a comfortable effort; do not chase speed (RPE 4–5).',target:'3 km · RPE 4–5',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Tempo Run',description:'Run 3 km at RPE 6, walk for 90 seconds, then complete 2 km at RPE 6–7.',target:'3 km · RPE 6',mode:'RUN',rounds:1},
  {title:'Tempo Run · Block 2',description:'Segundo bloque a esfuerzo moderadamente fuerte (RPE 6–7).',target:'2 km · RPE 6–7',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Continuous run at a steady effort (RPE 5–6).',target:'4 km · RPE 5–6',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Distance Run',description:'Completa los bloques de 3 km, 2 km y 1 km a RPE 5–7. Camina 90 segundos entre bloques.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
+ {title:'Distance Run',description:'Complete the 3 km, 2 km, and 1 km blocks at RPE 5–7. Walk for 90 seconds between blocks.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Distance Run · Block 2',description:'Second workout block.',target:'2 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Distance Run · Block 3',description:'Final workout block.',target:'1 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Continuous run at a steady, comfortable effort (RPE 5–6).',target:'5 km · RPE 5–6',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Distance Run',description:'Run 4 km at RPE 5–7, walk for 90 seconds, then complete another 3 km at RPE 5–7.',target:'4 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Distance Run · Block 2',description:'Second block: maintain a controlled effort.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua estable (RPE 5–6).',target:'6 km · RPE 5–6',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
+ {title:'Easy Run',description:'Continuous run at a steady effort (RPE 5–6).',target:'6 km · RPE 5–6',mode:'RUN',rounds:1},
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
  {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'10K Run',description:'Objetivo: completar 10 km a un esfuerzo constante (RPE 5–7). Puedes hacer pausas caminando si lo necesitas. Prioriza la resistencia y termina fuerte.',target:'10 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch.',duration:'5–10 min',mode:'WALK',rounds:1}
 ]
 ];
 const defaults={'1':'strength0','3':'strength1','5':'strength2','0':'run1'};
@@ -204,7 +204,7 @@ let view=new Date(2027,0,4);
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function date(s){const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
 function save(){localStorage.setItem('ss_state',JSON.stringify(state));}
-function label(t){const names={strength0:'Fuerza · Día 1',strength1:'Fuerza · Día 2',strength2:'Fuerza · Día 3',run0:'Running · Sesión 1',run1:'Running · Sesión 2',rest:'Rest'};return names[t]||'Rest';}
+function label(t){const names={strength0:'Strength · Day 1',strength1:'Strength · Day 2',strength2:'Strength · Day 3',run0:'Running · Sesión 1',run1:'Running · Sesión 2',rest:'Rest'};return names[t]||'Rest';}
 function type(s){return state.schedule[String(date(s).getDay())]||'rest';}
 function weekFor(s){const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(9,Math.floor(days/7)));}
 function strengthWeekFor(s){const session=state.sessions[s]||{};if(Number.isInteger(session.programWeek)&&session.programKind==='strength')return Math.max(0,Math.min(11,session.programWeek));const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(11,Math.floor(days/7)));}
@@ -277,7 +277,7 @@ function strengthPage(force){
  '<div class="card"><b>Workout mode</b><p class="small">Gym mode starts with 3 sets; Time Crunch starts with 2. You can add sets to any exercise.</p>'+
  '<div class="row" style="gap:8px;margin-top:10px"><button class="'+(mode==='gym'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'gym\')">Gym normal · 3 sets</button><button class="'+(mode==='timeCrunch'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'timeCrunch\')">Time Crunch · 2 sets</button></div></div>'+
  '<div class="card"><b>'+bi.name+'</b><p class="muted">Maintain good form and record the reps and weight for each set.</p></div>'+
- '<p class="muted">Puedes sustituir ejercicios solo hoy o de forma permanente, hacer skip y consultar tu historial.</p>';
+ '<p class="muted">You can replace exercises for today only or permanently, skip exercises, and view your history.</p>';
  let openGroup='';
  program.items.forEach((e,ei)=>{
   const group=strengthSuperset(di,ei,mode);
@@ -386,12 +386,12 @@ function progressPage(){const entries=Object.entries(state.sessions).filter(e=>e
 function weightPage(){
  const weights=state.weights||{},today=iso(new Date()),dates=Object.keys(weights).filter(d=>Number(weights[d])>0).sort();
  const current=weights[today]||'';
- let h='<div class="ey2">Daily tracking</div><h2>My weight</h2><div class="card"><h3>Log weight</h3><p class="small">Registra el valor una vez al día, idealmente en condiciones similares. Puedes elegir otra fecha para completar o corregir un registro.</p><label class="small">Date</label><input id="weightDate" class="field" type="date" value="'+today+'"><label class="small">Weight (kg)</label><input id="weightValue" class="field" type="number" inputmode="decimal" step=".1" min="1" max="500" placeholder="Ej. 59.4" value="'+current+'"><button class="primary" onclick="saveWeight()">Save weight</button></div>';
+ let h='<div class="ey2">Daily tracking</div><h2>My weight</h2><div class="card"><h3>Log weight</h3><p class="small">Log your weight once a day, ideally under similar conditions. You can choose another date to completar o corregir un registro.</p><label class="small">Date</label><input id="weightDate" class="field" type="date" value="'+today+'"><label class="small">Weight (kg)</label><input id="weightValue" class="field" type="number" inputmode="decimal" step=".1" min="1" max="500" placeholder="Ej. 59.4" value="'+current+'"><button class="primary" onclick="saveWeight()">Save weight</button></div>';
  if(dates.length){
   const vals=dates.map(d=>Number(weights[d])),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(max-min,0.5),w=600,hh=230,pad=34;
   const pts=dates.map((d,i)=>{const x=pad+(dates.length===1?0:i*(w-2*pad)/(dates.length-1)),y=hh-pad-((Number(weights[d])-min)/range)*(hh-2*pad);return {x,y,d,v:Number(weights[d])};});
   const poly=pts.map(p=>p.x+','+p.y).join(' ');
-  h+='<div class="card"><h3>Weight progress</h3><div class="stats"><div class="stat"><strong>'+vals[vals.length-1].toFixed(1)+'</strong><span>Latest (kg)</span></div><div class="stat"><strong>'+Math.min(...vals).toFixed(1)+'</strong><span>Lowest (kg)</span></div><div class="stat"><strong>'+Math.max(...vals).toFixed(1)+'</strong><span>Highest (kg)</span></div></div><div style="width:100%;overflow:hidden;margin-top:12px"><svg viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="Gráfica de evolución del peso" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><line x1="'+pad+'" y1="'+(hh-pad)+'" x2="'+(w-pad)+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><polyline points="'+poly+'" fill="none" stroke="#465cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#83eaf4" stroke="#465cff" stroke-width="2"><title>'+p.d+': '+p.v.toFixed(1)+' kg</title></circle>').join('')+'</svg></div><p class="small">La gráfica conecta tus registros diarios; los espacios sin registro no se rellenan.</p></div>';
+  h+='<div class="card"><h3>Weight progress</h3><div class="stats"><div class="stat"><strong>'+vals[vals.length-1].toFixed(1)+'</strong><span>Latest (kg)</span></div><div class="stat"><strong>'+Math.min(...vals).toFixed(1)+'</strong><span>Lowest (kg)</span></div><div class="stat"><strong>'+Math.max(...vals).toFixed(1)+'</strong><span>Highest (kg)</span></div></div><div style="width:100%;overflow:hidden;margin-top:12px"><svg viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="Weight progress chart" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><line x1="'+pad+'" y1="'+(hh-pad)+'" x2="'+(w-pad)+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><polyline points="'+poly+'" fill="none" stroke="#465cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#83eaf4" stroke="#465cff" stroke-width="2"><title>'+p.d+': '+p.v.toFixed(1)+' kg</title></circle>').join('')+'</svg></div><p class="small">La gráfica conecta tus registros diarios; los espacios sin registro no se rellenan.</p></div>';
   h+='<div class="card"><h3>Registros anteriores</h3>'+dates.slice().reverse().map(d=>'<div class="histrow"><span>'+date(d).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})+'</span><b>'+Number(weights[d]).toFixed(1)+' kg</b></div>').join('')+'</div>';
  }else{h+='<div class="card"><h3>Your chart will appear here</h3><p class="muted">Your progress chart will appear after you log your first weight.</p></div>';}
  document.getElementById('weight').innerHTML=h;
