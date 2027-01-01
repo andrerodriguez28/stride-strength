@@ -14,9 +14,9 @@
 .program-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.program-dropdown{margin:8px 0 12px}.program-progress{height:8px;border-radius:20px;background:#e4e4e4;overflow:hidden;margin:12px 0}.program-progress span{display:block;height:100%;background:#27aa9f;border-radius:20px}.program-week-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;border-bottom:1px solid #27aa9f;scrollbar-width:none}.program-week-tabs button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:15px;padding:10px 14px;border-bottom:4px solid transparent}.program-week-tabs button.active{color:#27aa9f;border-bottom-color:#27aa9f;font-weight:700}.program-mode{display:flex;gap:26px;margin:12px 0 18px;border-bottom:1px solid #eee}.program-mode button{border:0;background:none;padding:10px 8px;color:var(--text);font-size:15px}.program-mode button.active{color:#27aa9f;font-weight:700;border-bottom:3px solid #27aa9f}.program-workout{display:flex;align-items:stretch;width:100%;min-height:116px;margin:10px 0;padding:0;overflow:hidden;border:2px solid #dff1ef;border-radius:20px;background:#f3fdfb;text-align:left;color:var(--text)}.program-thumb{width:28%;min-width:92px;display:grid;place-items:center;color:#fff;font-size:42px;font-weight:700;background:linear-gradient(135deg,#237d78,#a7dcd5)}.running-thumb{background:linear-gradient(135deg,#266f70,#7bbeb4)}.strength-thumb{background:linear-gradient(135deg,#286e67,#9bcfc5)}.program-workout-title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;padding:14px}.program-workout-title b{font-size:18px}.program-workout-title span,.program-workout-title small{font-size:13px;color:var(--muted)}.program-arrow{align-self:center;padding:0 14px;color:#27aa9f;font-size:28px}.program-custom{position:relative;margin-top:22px;border:1px dashed #b9e5e0;background:#f3fdfb}.program-custom span{position:absolute;right:18px;top:20px;color:#27aa9f;font-size:28px}.run-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 14px}.run-back{border:0;background:none;color:#27aa9f;font-size:30px;padding:0 10px}.run-program-name{font-weight:700}.run-week-count{font-size:13px;color:var(--muted)}.run-hero{margin:12px 0 18px;border:1px solid #d9efec;border-radius:18px;overflow:hidden;background:#effbf9}.run-hero-art{height:115px;display:grid;place-items:center;background:linear-gradient(135deg,#216d68,#86c8be);color:#eafffc;font-weight:800;font-size:30px;letter-spacing:2px}.run-week-intro{padding:14px 16px}.run-week-intro p{margin:8px 0}.run-week-intro small{color:var(--muted)}.run-session-title{margin:16px 4px}.run-section{border:1.5px solid #dcefed;border-radius:18px;overflow:hidden;margin:12px 0;background:#fff}.run-section-head{padding:12px 16px;background:#effbf9;font-weight:700;font-size:17px}.run-section-body{padding:14px 16px}.run-section-description{font-size:14px;color:var(--muted);margin:0 0 12px}.run-prescription{font-size:15px;margin:6px 0 4px}.run-prescription b{font-weight:750}.run-log-button{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));width:100%;margin:16px 0;z-index:3}.run-tracking-heading{border:1px solid #dcefed;border-radius:16px;padding:14px;margin:12px 0;font-size:18px;display:flex;justify-content:space-between}.run-table-head,.run-round-row{display:grid;grid-template-columns:minmax(62px,1fr) 58px 58px minmax(65px,1fr) 34px;gap:5px;align-items:center}.run-table-head{font-size:11px;color:var(--muted);margin:12px 0 8px}.run-round-row{margin:8px 0}.run-round-row input{width:100%;min-width:0;height:42px;border:1px solid #dcefed;border-radius:10px;text-align:center;background:#fff;color:var(--text);font-size:14px}.run-round-row span{font-size:13px}.run-round-done{width:32px;height:32px;border:2px solid #27aa9f;border-radius:50%;background:#fff;color:#27aa9f;font-weight:700}.run-add-round{border:0;background:none;color:#229f96;padding:10px 0;font-weight:650}.run-tabs{display:flex;gap:24px;flex:1;justify-content:center}.run-tabs button{border:0;background:none;padding:10px;color:var(--muted)}.run-tabs button.active{color:#27aa9f;border-bottom:3px solid #27aa9f}.run-modal-backdrop{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end}.run-finish-modal{width:100%;background:#fff;border-radius:22px 22px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}.run-finish-modal textarea{width:100%;min-height:130px;border:1.5px solid #27aa9f;border-radius:10px;padding:12px;margin:10px 0 18px}.run-finish-modal button{width:100%;margin:6px 0}</style></head><body>
 <div id="pullRefresh" style="position:fixed;z-index:9999;top:env(safe-area-inset-top,0px);left:50%;transform:translate(-50%,-150%);background:#fff;border:1px solid #e9edf1;border-radius:22px;padding:9px 16px;box-shadow:0 4px 16px #26343a22;color:#465cff;font-size:13px;font-weight:700;transition:transform .18s;pointer-events:none">↓ Suelta para actualizar</div>
 
-<header class="hero"><div class="ey">TRAINING JOURNAL · 2027</div><div class="brand">Stride <span style="color:var(--blue)">+</span> Strength</div><div class="muted">Planifica. Entrena. Registra tu progreso.</div></header>
-<main><div class="tabs"><button class="tab active" data-page="calendar">Calendario</button><button class="tab" data-page="strength">Fuerza</button><button class="tab" data-page="running">Running</button><button class="tab" data-page="progress">Progreso</button><button class="tab" data-page="weight">Peso</button></div><section id="calendar"></section><section id="strength" class="hidden"></section><section id="running" class="hidden"></section><section id="progress" class="hidden"></section><section id="weight" class="hidden"></section></main>
-<nav class="nav"><button class="active" data-page="calendar"><b>✦</b>Fitness</button><button data-page="progress"><b>▥</b>Progreso</button><button data-page="weight"><b>⚖</b>Peso</button></nav>
+<header class="hero"><div class="ey">TRAINING JOURNAL · 2027</div><div class="brand">Stride <span style="color:var(--blue)">+</span> Strength</div><div class="muted">Plan. Train. Track your progress.</div></header>
+<main><div class="tabs"><button class="tab active" data-page="calendar">Calendar</button><button class="tab" data-page="strength">Strength</button><button class="tab" data-page="running">Running</button><button class="tab" data-page="progress">Progress</button><button class="tab" data-page="weight">Weight</button></div><section id="calendar"></section><section id="strength" class="hidden"></section><section id="running" class="hidden"></section><section id="progress" class="hidden"></section><section id="weight" class="hidden"></section></main>
+<nav class="nav"><button class="active" data-page="calendar"><b>✦</b>Fitness</button><button data-page="progress"><b>▥</b>Progress</button><button data-page="weight"><b>⚖</b>Weight</button></nav>
 <script>
 const strength=[
 {name:'Gym normal · Day 1',items:[
@@ -86,110 +86,110 @@ const plan=[
 ];
 const runPlanDetails=[
 [
- {title:'Warm Up',description:'Caminata o trote suave para preparar el cuerpo.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Corre cómodo, a un esfuerzo fácil (RPE 5). Camina 90 segundos entre repeticiones.',target:'500 m · RPE 5',mode:'RUN',rounds:4},
- {title:'Cool Down',description:'Camina suavemente y estira para favorecer la recuperación.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog to prepare your body.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Run at an easy, comfortable effort (RPE 5). Walk for 90 seconds between repetitions.',target:'500 m · RPE 5',mode:'RUN',rounds:4},
+ {title:'Cool Down',description:'Walk easily and stretch to support recovery.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave para preparar el cuerpo.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Quality Run',description:'Corre 500 m a RPE 5 y camina 1 minuto entre repeticiones. Después completa 3 aceleraciones de 20 segundos a RPE 7, caminando 1 minuto entre ellas.',target:'500 m · RPE 5',mode:'RUN',rounds:4},
+ {title:'Warm Up',description:'Walk or easy jog to prepare your body.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Quality Run',description:'Run 500 m at RPE 5 and walk for 1 minute between repetitions. Then complete 3 × 20-second faster jogs at RPE 7, walking for 1 minute between them.',target:'500 m · RPE 5',mode:'RUN',rounds:4},
  {title:'Fast Jog',description:'Aceleraciones cortas y controladas, RPE 7; recupera caminando 1 minuto.',target:'20 sec · RPE 7',mode:'FAST JOG',rounds:3},
- {title:'Cool Down',description:'Camina suavemente y estira para favorecer la recuperación.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Walk easily and stretch to support recovery.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Mantén un esfuerzo fácil y constante (RPE 5). Camina 90 segundos entre repeticiones.',target:'600 m · RPE 5',mode:'RUN',rounds:4},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Maintain an easy, steady effort (RPE 5). Walk for 90 seconds between repetitions.',target:'600 m · RPE 5',mode:'RUN',rounds:4},
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Quality Run',description:'Corre cada repetición a un esfuerzo moderado-alto (RPE 6–7). Camina 2 minutos entre repeticiones.',target:'800 m · RPE 6–7',mode:'RUN',rounds:4},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Mantén el esfuerzo fácil (RPE 5). Camina 90 segundos entre repeticiones.',target:'800 m · RPE 5',mode:'RUN',rounds:5},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Keep the effort easy (RPE 5). Walk for 90 seconds between repetitions.',target:'800 m · RPE 5',mode:'RUN',rounds:5},
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Quality Run',description:'Completa cada kilómetro a RPE 6. Camina 90 segundos entre repeticiones.',target:'1 km · RPE 6',mode:'RUN',rounds:3},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Quality Run',description:'Run each kilometre at RPE 6. Walk for 90 seconds between repetitions.',target:'1 km · RPE 6',mode:'RUN',rounds:3},
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Corre cada kilómetro a ritmo cómodo (RPE 5). Camina 1 minuto entre repeticiones.',target:'1 km · RPE 5',mode:'RUN',rounds:3},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Run each kilometre at a comfortable effort (RPE 5). Walk for 1 minute between repetitions.',target:'1 km · RPE 5',mode:'RUN',rounds:3},
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Tempo Run',description:'Repite 4 veces: 1 km a RPE 6, camina 90 segundos, 800 m más rápido a RPE 7 y camina 90 segundos.',target:'1 km · RPE 6',mode:'RUN',rounds:4},
- {title:'Faster Interval',description:'Segundo tramo de cada bloque, más rápido y controlado (RPE 7).',target:'800 m · RPE 7',mode:'RUN',rounds:4},
- {title:'Cool Down',description:'Caminata suave y estiramientos.',duration:'5–10 min',mode:'WALK',rounds:1}
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Tempo Run',description:'Repeat 4 times: 1 km at RPE 6, walk for 90 seconds, 800 m faster at RPE 7, then walk for 90 seconds.',target:'1 km · RPE 6',mode:'RUN',rounds:4},
+ {title:'Faster Interval',description:'Second part of each block: faster but controlled (RPE 7).',target:'800 m · RPE 7',mode:'RUN',rounds:4},
+ {title:'Cool Down',description:'Easy walking and stretching.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua cómoda, RPE 5–6.',target:'2 km · RPE 5–6',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Continuous run at a comfortable effort (RPE 5–6).',target:'2 km · RPE 5–6',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Progressive Run',description:'Aumenta gradualmente el esfuerzo: primero RPE 5, después RPE 6 y termina en RPE 7. Camina 90 segundos entre bloques. Puedes repetir la secuencia si te sientes bien.',target:'1 km · RPE 5',mode:'RUN',rounds:1},
- {title:'Progressive Run · Block 2',description:'Segundo kilómetro, aumenta a RPE 6.',target:'1 km · RPE 6',mode:'RUN',rounds:1},
- {title:'Progressive Run · Block 3',description:'Tercer kilómetro, termina a RPE 7.',target:'1 km · RPE 7',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Progressive Run',description:'Gradually increase your effort: start at RPE 5, move to RPE 6, and finish at RPE 7. Walk for 90 seconds between blocks. Repeat the sequence if you feel good.',target:'1 km · RPE 5',mode:'RUN',rounds:1},
+ {title:'Progressive Run · Block 2',description:'Second kilometre: increase to RPE 6.',target:'1 km · RPE 6',mode:'RUN',rounds:1},
+ {title:'Progressive Run · Block 3',description:'Third kilometre: finish at RPE 7.',target:'1 km · RPE 7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Carrera continua a esfuerzo cómodo (RPE 4–5).',target:'2.5 km · RPE 4–5',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Threshold Run',description:'Corre 2 km a RPE 6. Camina 120 segundos antes de repetir.',target:'2 km · RPE 6',mode:'RUN',rounds:2},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Threshold Run',description:'Run 2 km at RPE 6. Walk for 120 seconds before repeating.',target:'2 km · RPE 6',mode:'RUN',rounds:2},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua cómoda, sin perseguir velocidad (RPE 4–5).',target:'3 km · RPE 4–5',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Continuous run at a comfortable effort; do not chase speed (RPE 4–5).',target:'3 km · RPE 4–5',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Tempo Run',description:'Corre 3 km a RPE 6, camina 90 segundos y después completa 2 km a RPE 6–7.',target:'3 km · RPE 6',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Tempo Run',description:'Run 3 km at RPE 6, walk for 90 seconds, then complete 2 km at RPE 6–7.',target:'3 km · RPE 6',mode:'RUN',rounds:1},
  {title:'Tempo Run · Block 2',description:'Segundo bloque a esfuerzo moderadamente fuerte (RPE 6–7).',target:'2 km · RPE 6–7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua a ritmo estable (RPE 5–6).',target:'4 km · RPE 5–6',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Continuous run at a steady effort (RPE 5–6).',target:'4 km · RPE 5–6',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'Distance Run',description:'Completa los bloques de 3 km, 2 km y 1 km a RPE 5–7. Camina 90 segundos entre bloques.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Distance Run · Block 2',description:'Segundo bloque del entrenamiento.',target:'2 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Distance Run · Block 3',description:'Último bloque del entrenamiento.',target:'1 km · RPE 5–7',mode:'RUN',rounds:1},
+ {title:'Distance Run · Block 2',description:'Second workout block.',target:'2 km · RPE 5–7',mode:'RUN',rounds:1},
+ {title:'Distance Run · Block 3',description:'Final workout block.',target:'1 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
- {title:'Easy Run',description:'Carrera continua estable y cómoda (RPE 5–6).',target:'5 km · RPE 5–6',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Easy Run',description:'Continuous run at a steady, comfortable effort (RPE 5–6).',target:'5 km · RPE 5–6',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
- {title:'Distance Run',description:'Corre 4 km a RPE 5–7, camina 90 segundos y completa 3 km más a RPE 5–7.',target:'4 km · RPE 5–7',mode:'RUN',rounds:1},
- {title:'Distance Run · Block 2',description:'Segundo bloque, mantén un esfuerzo controlado.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Distance Run',description:'Run 4 km at RPE 5–7, walk for 90 seconds, then complete another 3 km at RPE 5–7.',target:'4 km · RPE 5–7',mode:'RUN',rounds:1},
+ {title:'Distance Run · Block 2',description:'Second block: maintain a controlled effort.',target:'3 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5 min',mode:'WALK / JOG',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5 min',mode:'WALK / JOG',rounds:1},
  {title:'Easy Run',description:'Carrera continua estable (RPE 5–6).',target:'6 km · RPE 5–6',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5 min',mode:'WALK',rounds:1}
 ],
 [
- {title:'Warm Up',description:'Caminata o trote suave.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
+ {title:'Warm Up',description:'Walk or easy jog.',duration:'5–10 min',mode:'WALK / JOG',rounds:1},
  {title:'10K Run',description:'Objetivo: completar 10 km a un esfuerzo constante (RPE 5–7). Puedes hacer pausas caminando si lo necesitas. Prioriza la resistencia y termina fuerte.',target:'10 km · RPE 5–7',mode:'RUN',rounds:1},
  {title:'Cool Down',description:'Camina suavemente y estira.',duration:'5–10 min',mode:'WALK',rounds:1}
 ]
@@ -204,11 +204,11 @@ let view=new Date(2027,0,4);
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function date(s){const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
 function save(){localStorage.setItem('ss_husband_state',JSON.stringify(state));}
-function label(t){const names={strength0:'Fuerza · Día 1',strength1:'Fuerza · Día 2',strength2:'Fuerza · Día 3',run0:'Running · Sesión 1',run1:'Running · Sesión 2',rest:'Descanso'};return names[t]||'Descanso';}
+function label(t){const names={strength0:'Fuerza · Día 1',strength1:'Fuerza · Día 2',strength2:'Fuerza · Día 3',run0:'Running · Sesión 1',run1:'Running · Sesión 2',rest:'Rest'};return names[t]||'Rest';}
 function type(s){return state.schedule[String(date(s).getDay())]||'rest';}
 function weekFor(s){const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(9,Math.floor(days/7)));}
 function strengthWeekFor(s){const session=state.sessions[s]||{};if(Number.isInteger(session.programWeek)&&session.programKind==='strength')return Math.max(0,Math.min(11,session.programWeek));const days=Math.floor((date(s)-new Date(2027,0,4))/86400000);return Math.max(0,Math.min(11,Math.floor(days/7)));}
-function strengthBlockInfo(s){const w=strengthWeekFor(s),block=Math.floor(w/4)+1,weekIn=w%4+1,deload=weekIn===4;const names=['Base técnica','Sobrecarga progresiva','Consolidación'];return {w,block,weekIn,deload,name:names[block-1]};}
+function strengthBlockInfo(s){const w=strengthWeekFor(s),block=Math.floor(w/4)+1,weekIn=w%4+1,deload=weekIn===4;const names=['Technical base','Progressive overload','Consolidation'];return {w,block,weekIn,deload,name:names[block-1]};}
 function startWeek(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
 function page(p){document.querySelectorAll('section').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='calendar')calendar();if(p==='strength')strengthPage();if(p==='running')runningPage();if(p==='progress')progressPage();if(p==='weight')weightPage();}
 document.querySelectorAll('[data-page]').forEach(x=>{x.addEventListener('click',()=>page(x.dataset.page));});
@@ -261,7 +261,7 @@ function openStrength(i){page('strength');strengthPage(i);}
 function activeStrength(di){const ses=state.sessions[selected]||{};return ses.strengthMode==='timeCrunch'?strengthTimeCrunch[di]:strength[di];}
 function exerciseChoice(di,ei){const id=di+'-'+ei,ses=state.sessions[selected]||{},items=activeStrength(di).items;return (ses.exerciseOverrides&&ses.exerciseOverrides[id])||(state.permanentExercises&&state.permanentExercises[id])||((state.blockExercises&&state.blockExercises[strengthBlockInfo(selected).block+'-'+di+'-'+ei])||items[ei][0]);}
 function exerciseOptions(di,ei){const current=activeStrength(di).items[ei],catalog=(strength[di]&&strength[di].items[ei])||current,all=[current[0],catalog[0]].concat(catalog[4]||[]);return [...new Set(all)];}
-function exerciseHistory(name,legacy){const k='ex:'+name;const entries=Object.entries(state.sessions).filter(([d,x])=>x.exercises&&((x.exercises[k]&&x.exercises[k].some(v=>v.w||v.r))||(name===strength[0].items[0][0]&&x.exercises[legacy]))).sort((a,b)=>a[0].localeCompare(b[0]));return entries.slice(-5).reverse().map(([d,x])=>{const vals=x.exercises[k]||x.exercises[legacy]||[];return '<div class="histrow">'+date(d).toLocaleDateString('es',{day:'numeric',month:'short'})+' · '+vals.map(v=>v.w?v.w+' kg × '+(v.r||'—'):'—').join(' · ')+'</div>';}).join('');}
+function exerciseHistory(name,legacy){const k='ex:'+name;const entries=Object.entries(state.sessions).filter(([d,x])=>x.exercises&&((x.exercises[k]&&x.exercises[k].some(v=>v.w||v.r))||(name===strength[0].items[0][0]&&x.exercises[legacy]))).sort((a,b)=>a[0].localeCompare(b[0]));return entries.slice(-5).reverse().map(([d,x])=>{const vals=x.exercises[k]||x.exercises[legacy]||[];return '<div class="histrow">'+date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+vals.map(v=>v.w?v.w+' kg × '+(v.r||'—'):'—').join(' · ')+'</div>';}).join('');}
 function strengthSuperset(di,ei,mode){
  // Strengthinus pairs exercises 2+3 as Superset A and 4+5 as Superset B.
  // The pairings are the same in Gym normal and Time Crunch; only the exercises differ.
@@ -273,10 +273,10 @@ function strengthPage(force){
  const t=type(selected),di=force===undefined?(t==='strength2'?2:t==='strength1'?1:0):force;
  const ses=state.sessions[selected]||{},bi=strengthBlockInfo(selected),mode=ses.strengthMode||'timeCrunch';
  const program=activeStrength(di),baseSets=mode==='gym'?3:2;
- let h='<div class="ey2">ENTRENAMIENTO DE FUERZA</div><h2>'+program.name+'</h2>'+
- '<div class="card"><b>Tipo de entrenamiento</b><p class="small">Gym normal empieza con 3 series; Time Crunch con 2. Puedes añadir series a cualquier ejercicio.</p>'+
+ let h='<div class="ey2">STRENGTH WORKOUT</div><h2>'+program.name+'</h2>'+
+ '<div class="card"><b>Workout mode</b><p class="small">Gym mode starts with 3 sets; Time Crunch starts with 2. You can add sets to any exercise.</p>'+
  '<div class="row" style="gap:8px;margin-top:10px"><button class="'+(mode==='gym'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'gym\')">Gym normal · 3 sets</button><button class="'+(mode==='timeCrunch'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'timeCrunch\')">Time Crunch · 2 sets</button></div></div>'+
- '<div class="card"><b>'+bi.name+'</b><p class="muted">Mantén la técnica y registra las repeticiones y el peso de cada serie.</p></div>'+
+ '<div class="card"><b>'+bi.name+'</b><p class="muted">Maintain good form and record the reps and weight for each set.</p></div>'+
  '<p class="muted">Puedes sustituir ejercicios solo hoy o de forma permanente, hacer skip y consultar tu historial.</p>';
  let openGroup='';
  program.items.forEach((e,ei)=>{
@@ -291,22 +291,22 @@ function strengthPage(force){
   const skipped=!!(ses.skipped&&ses.skipped[k]),options=exerciseOptions(di,ei);
   const targets=Array.isArray(e[1])?e[1]:String(e[1]||'—').split('/').map(x=>x.trim());
   const count=Math.max(baseSets,(ses.setCounts&&ses.setCounts[k])||0,vals.length);
-  h+='<div class="exercise"><div class="exercise-title"><div><h3>'+name+'</h3><div class="meta">'+(e[2]?'Tempo: '+e[2]:'')+(e[3]?' · Descanso '+e[3]:'')+'</div></div><span class="exercise-chevron">⌃</span></div>'+
-  '<div class="exercise-actions"><label class="small">Cambiar ejercicio</label><select class="field" onchange="stageExercise('+di+','+ei+',this.value)">'+options.map(o=>'<option value="'+escapeHtml(o)+'" '+(o===name?'selected':'')+'>'+escapeHtml(o)+'</option>').join('')+'</select><button class="sec" onclick="skipExercise('+di+','+ei+')">'+(skipped?'Deshacer skip':'Skip hoy')+'</button></div>';
+  h+='<div class="exercise"><div class="exercise-title"><div><h3>'+name+'</h3><div class="meta">'+(e[2]?'Tempo: '+e[2]:'')+(e[3]?' · Rest '+e[3]:'')+'</div></div><span class="exercise-chevron">⌃</span></div>'+
+  '<div class="exercise-actions"><label class="small">Change exercise</label><select class="field" onchange="stageExercise('+di+','+ei+',this.value)">'+options.map(o=>'<option value="'+escapeHtml(o)+'" '+(o===name?'selected':'')+'>'+escapeHtml(o)+'</option>').join('')+'</select><button class="sec" onclick="skipExercise('+di+','+ei+')">'+(skipped?'Deshacer skip':'Skip hoy')+'</button></div>';
   if(!skipped){
    h+='<div class="set-head"><span>Sets</span><span>Reps</span><span>Weight</span><span></span></div>';
    for(let j=0;j<count;j++){
     const v=vals[j]||{},target=targets[Math.min(j,targets.length-1)]||'—';
-    h+='<div class="set strength-set"><span class="set-number">'+(j+1)+'</span><input class="rep-target" type="text" inputmode="numeric" placeholder="'+escapeHtml(target)+'" value="'+escapeHtml(v.r||'')+'" onchange="setVal('+di+','+ei+','+j+',\'r\',this.value)" aria-label="Repeticiones realizadas; objetivo '+escapeHtml(target)+'"><input type="number" step=".5" placeholder="" value="'+escapeHtml(v.w||'')+'" onchange="setVal('+di+','+ei+','+j+',\'w\',this.value)" aria-label="Peso en kg"><button class="set-menu" onclick="removeStrengthSet('+di+','+ei+','+j+')" aria-label="Eliminar serie">⋮</button></div>';
+    h+='<div class="set strength-set"><span class="set-number">'+(j+1)+'</span><input class="rep-target" type="text" inputmode="numeric" placeholder="'+escapeHtml(target)+'" value="'+escapeHtml(v.r||'')+'" onchange="setVal('+di+','+ei+','+j+',\'r\',this.value)" aria-label="Repeticiones realizadas; objetivo '+escapeHtml(target)+'"><input type="number" step=".5" placeholder="" value="'+escapeHtml(v.w||'')+'" onchange="setVal('+di+','+ei+','+j+',\'w\',this.value)" aria-label="Weight en kg"><button class="set-menu" onclick="removeStrengthSet('+di+','+ei+','+j+')" aria-label="Eliminar serie">⋮</button></div>';
    }
    h+='<button class="add-set" onclick="addStrengthSet('+di+','+ei+')"><span>＋</span><span>--</span><span>--</span><span></span></button>';
   }
   const savedNote=(ses.exerciseNotes&&ses.exerciseNotes[k])||'';
-  h+='<button class="sec" style="margin-top:10px" onclick="toggleExerciseNote('+di+','+ei+')">'+(savedNote?'Editar nota':'＋ Añadir nota')+'</button><div id="exercise-note-'+di+'-'+ei+'" '+(savedNote?'':'class="hidden"')+'><textarea class="field" rows="3" placeholder="Técnica, sensaciones, ajustes..." onchange="saveExerciseNote('+di+','+ei+',this.value)">'+escapeHtml(savedNote)+'</textarea></div>'+
-  '<div class="history"><b>Historial · '+name+'</b>'+(exerciseHistory(name,legacy)||'<p class="small">Aún no hay registros anteriores.</p>')+'</div></div>';
+  h+='<button class="sec" style="margin-top:10px" onclick="toggleExerciseNote('+di+','+ei+')">'+(savedNote?'Edit note':'＋ Add note')+'</button><div id="exercise-note-'+di+'-'+ei+'" '+(savedNote?'':'class="hidden"')+'><textarea class="field" rows="3" placeholder="Form, feel, adjustments..." onchange="saveExerciseNote('+di+','+ei+',this.value)">'+escapeHtml(savedNote)+'</textarea></div>'+
+  '<div class="history"><b>History · '+name+'</b>'+(exerciseHistory(name,legacy)||'<p class="small">No previous records yet.</p>')+'</div></div>';
  });
  if(openGroup)h+='</div>';
- h+='<div class="card"><label class="small">Notas de esta sesión</label><input class="field" value="'+escapeHtml(ses.note||'')+'" onchange="note(this.value)"><button class="primary" onclick="finishStrength('+di+')">Guardar y marcar completado</button></div>';
+ h+='<div class="card"><label class="small">Session notes</label><input class="field" value="'+escapeHtml(ses.note||'')+'" onchange="note(this.value)"><button class="primary" onclick="finishStrength('+di+')">Save and mark complete</button></div>';
  document.getElementById('strength').innerHTML=h;
 }
 function removeStrengthSet(di,ei,j){
@@ -319,15 +319,15 @@ function removeStrengthSet(di,ei,j){
 }
 function setStrengthMode(di,mode){if(mode!=='gym'&&mode!=='timeCrunch')return;const x=state.sessions[selected]||{};x.strengthMode=mode;state.sessions[selected]=x;save();strengthPage(di);}
 function addStrengthSet(di,ei){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.setCounts=x.setCounts||{};const vals=(x.exercises&&(x.exercises[k]||x.exercises[di+'-'+ei]))||[];x.setCounts[k]=Math.max(x.strengthMode==='gym'?3:2,x.setCounts[k]||0,vals.length)+1;state.sessions[selected]=x;save();strengthPage(di);}
-function stageExercise(di,ei,name){if(!exerciseOptions(di,ei).includes(name))return;const old=exerciseChoice(di,ei);if(name===old)return;const box=document.createElement('div');box.className='swap-overlay';box.id='swapOverlay';box.innerHTML='<div class="swap-box"><div class="ey2">SUSTITUIR EJERCICIO</div><h2 style="font-size:20px">'+escapeHtml(name)+'</h2><p class="muted">¿Cuánto tiempo quieres aplicar este cambio?</p><button class="primary" onclick="applyExerciseChange('+di+','+ei+',\''+escapeJs(name)+'\',\'today\')">Solo para esta sesión</button><button class="sec" onclick="applyExerciseChange('+di+','+ei+',\''+escapeJs(name)+'\',\'always\')">Siempre en el programa</button><button class="sec" onclick="cancelExerciseChange('+di+')">Cancelar</button></div>';document.body.appendChild(box);}
+function stageExercise(di,ei,name){if(!exerciseOptions(di,ei).includes(name))return;const old=exerciseChoice(di,ei);if(name===old)return;const box=document.createElement('div');box.className='swap-overlay';box.id='swapOverlay';box.innerHTML='<div class="swap-box"><div class="ey2">REPLACE EXERCISE</div><h2 style="font-size:20px">'+escapeHtml(name)+'</h2><p class="muted">How long should this change apply?</p><button class="primary" onclick="applyExerciseChange('+di+','+ei+',\''+escapeJs(name)+'\',\'today\')">This session only</button><button class="sec" onclick="applyExerciseChange('+di+','+ei+',\''+escapeJs(name)+'\',\'always\')">Always in this program</button><button class="sec" onclick="cancelExerciseChange('+di+')">Cancel</button></div>';document.body.appendChild(box);}
 function escapeJs(v){return String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 function cancelExerciseChange(di){const el=document.getElementById('swapOverlay');if(el)el.remove();strengthPage(di);}
 function applyExerciseChange(di,ei,name,scope){if(!exerciseOptions(di,ei).includes(name))return;if(scope==='always'){state.permanentExercises=state.permanentExercises||{};state.permanentExercises[di+'-'+ei]=name;}else{const x=state.sessions[selected]||{};x.exerciseOverrides=x.exerciseOverrides||{};x.exerciseOverrides[di+'-'+ei]=name;state.sessions[selected]=x;}save();const el=document.getElementById('swapOverlay');if(el)el.remove();strengthPage(di);}
 function skipExercise(di,ei){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.skipped=x.skipped||{};x.skipped[k]=!x.skipped[k];state.sessions[selected]=x;save();strengthPage(di);}
 function setVal(di,ei,j,f,v){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.exercises=x.exercises||{};x.exercises[k]=x.exercises[k]||[];x.exercises[k][j]=x.exercises[k][j]||{};x.exercises[k][j][f]=v;state.sessions[selected]=x;save();}
 function escapeHtml(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function toggleExerciseNote(di,ei){const box=document.getElementById('exercise-note-'+di+'-'+ei);if(!box)return;const hidden=box.classList.toggle('hidden');const btn=box.previousElementSibling;if(btn)btn.textContent=hidden?'＋ Añadir nota':'Ocultar nota';}
-function saveExerciseNote(di,ei,v){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.exerciseNotes=x.exerciseNotes||{};x.exerciseNotes[k]=v;state.sessions[selected]=x;save();const box=document.getElementById('exercise-note-'+di+'-'+ei),btn=box&&box.previousElementSibling;if(btn)btn.textContent=v?'Editar nota':'＋ Añadir nota';}
+function toggleExerciseNote(di,ei){const box=document.getElementById('exercise-note-'+di+'-'+ei);if(!box)return;const hidden=box.classList.toggle('hidden');const btn=box.previousElementSibling;if(btn)btn.textContent=hidden?'＋ Add note':'Hide note';}
+function saveExerciseNote(di,ei,v){const name=exerciseChoice(di,ei),k='ex:'+name,x=state.sessions[selected]||{};x.exerciseNotes=x.exerciseNotes||{};x.exerciseNotes[k]=v;state.sessions[selected]=x;save();const box=document.getElementById('exercise-note-'+di+'-'+ei),btn=box&&box.previousElementSibling;if(btn)btn.textContent=v?'Edit note':'＋ Add note';}
 function note(v){const x=state.sessions[selected]||{};x.note=v;state.sessions[selected]=x;save();}
 function finishStrength(di){const x=state.sessions[selected]||{};x.completed=true;x.type='strength'+di;x.programKind='strength';x.workoutIndex=di;if(!Number.isInteger(x.programWeek))x.programWeek=strengthWeekFor(selected);state.sessions[selected]=x;save();page('calendar');}
 let runningBrowseWeek=0;let runningSelectedSession=0;function openRun(i){const x=state.sessions[selected]||{};runningBrowseWeek=Number.isInteger(x.programWeek)&&x.programKind==='running'?x.programWeek:weekFor(selected);runningSelectedSession=i;page('running');runningPage(i);}
@@ -340,20 +340,20 @@ function runSectionCard(section,si,wi,ri,ses){
   const v=saved[r]||{};
   rows+='<div class="run-round-row"><span>Round '+(r+1)+'</span><input aria-label="Minutos" inputmode="numeric" placeholder="min" value="'+(v.min||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'min\',this.value)"><input aria-label="Segundos" inputmode="numeric" placeholder="sec" value="'+(v.sec||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'sec\',this.value)"><input aria-label="Distancia en metros" inputmode="decimal" placeholder="m" value="'+(v.distance||'')+'" onchange="setRunRound('+wi+','+ri+','+si+','+r+',\'distance\',this.value)"><button class="run-round-done" onclick="toggleRunRound('+wi+','+ri+','+si+','+r+')">'+(v.done?'✓':'○')+'</button></div>';
  }
- return '<div class="run-section"><div class="run-section-head">'+section.title+'</div><div class="run-section-body"><p class="run-section-description">'+section.description+'</p><div class="run-prescription"><b>'+(section.target||section.duration)+'</b> @ '+section.mode+'</div><div class="run-table-head"><span>Round</span><span colspan="2">Time (min / sec)</span><span>Distance (m)</span><span>✓</span></div>'+rows+'<button class="run-add-round" onclick="addRunRound('+wi+','+ri+','+si+')">＋ Añadir round</button></div></div>';
+ return '<div class="run-section"><div class="run-section-head">'+section.title+'</div><div class="run-section-body"><p class="run-section-description">'+section.description+'</p><div class="run-prescription"><b>'+(section.target||section.duration)+'</b> @ '+section.mode+'</div><div class="run-table-head"><span>Round</span><span colspan="2">Time (min / sec)</span><span>Distance (m)</span><span>✓</span></div>'+rows+'<button class="run-add-round" onclick="addRunRound('+wi+','+ri+','+si+')">＋ Add round</button></div></div>';
 }
 function runningPage(force){
  const wi=runningBrowseWeek,i=force===undefined?runningSelectedSession:force,ses=state.sessions[selected]||{},sections=runPlanDetails[wi*2+i]||[],started=!!(ses.runStarted&&ses.programKind==='running'&&Number(ses.programWeek)===wi&&Number(ses.workoutIndex)===i);
  runningSelectedSession=i;
  if(runTracking&&!started)runTracking=false;
- const intro='<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(wi+1)+'</b><p>'+ (i===0?'Easy Run · Construye resistencia a un esfuerzo cómodo.':'Quality Run · Trabaja la resistencia y el control del esfuerzo.')+'</p><small>Plan de 10 semanas · Enfoque en resistencia, no en velocidad.</small></div></div>';
+ const intro='<div class="run-hero"><div class="run-hero-art">10K<br>RUNNING</div><div class="run-week-intro"><b>10K Running · Week '+(wi+1)+'</b><p>'+ (i===0?'Easy Run · Build endurance at a comfortable effort.':'Quality Run · Build endurance and control your effort.')+'</p><small>10-week plan · Focus on endurance, not speed.</small></div></div>';
  const weeks='<div class="week-select">'+Array.from({length:10},(_,w)=>'<button class="'+(w===wi?'active':'')+'" onclick="browseRunWeek('+w+')">Week '+(w+1)+'</button>').join('')+'</div>';
  if(!runTracking){
   const cards=sections.map((x,si)=>'<div class="run-section"><div class="run-section-head">'+x.title+'</div><div class="run-section-body"><p class="run-section-description">'+x.description+'</p><div class="run-prescription"><b>'+(x.target||x.duration)+'</b> @ '+x.mode+'</div></div></div>').join('');
   document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="page(\'calendar\')">‹</button><span class="run-program-name">Running · 10K</span><span class="run-week-count">Week '+(wi+1)+' of 10</span></div>'+weeks+intro+'<h3 class="run-session-title">'+(i===0?'Easy Run':'Quality Run')+'</h3>'+cards+'<button class="primary run-log-button" onclick="beginRun('+i+')">Log Run</button>';
  }else{
   const cards=sections.map((x,si)=>runSectionCard(x,si,wi,i,ses)).join('');
-  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><div class="run-tabs"><button class="active">Tracking</button><button onclick="alert(\'Apple Health requiere integración adicional.\')">Apple Health</button></div></div><div class="run-tracking-heading"><b>'+(i===0?'Easy Run':'Quality Run')+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';
+  document.getElementById('running').innerHTML='<div class="run-topbar"><button class="run-back" onclick="runningBackToDetails()">‹</button><div class="run-tabs"><button class="active">Tracking</button><button onclick="alert(\'Apple Health requires an additional integration.\')">Apple Health</button></div></div><div class="run-tracking-heading"><b>'+(i===0?'Easy Run':'Quality Run')+'</b><span>Week '+(wi+1)+'</span></div>'+cards+'<button class="primary run-log-button" onclick="confirmFinishRun()">Finish run</button>';
  }
 }
 function beginRun(i){
@@ -370,7 +370,7 @@ function setRunRound(wi,ri,si,round,field,value){
 }
 function toggleRunRound(wi,ri,si,round){const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key][round]=ses.runRounds[key][round]||{};ses.runRounds[key][round].done=!ses.runRounds[key][round].done;state.sessions[selected]=ses;save();runningPage(runningSelectedSession);}
 function addRunRound(wi,ri,si){const key=wi+'-'+ri+'-'+si,ses=state.sessions[selected]||{};ses.runRounds=ses.runRounds||{};ses.runRounds[key]=ses.runRounds[key]||[];ses.runRounds[key].push({});state.sessions[selected]=ses;save();runningPage(runningSelectedSession);}
-function confirmFinishRun(){const s=document.getElementById('running'),ses=state.sessions[selected]||{};runFinishPrompt=true;const old=document.getElementById('run-finish-modal');if(old)old.remove();s.insertAdjacentHTML('beforeend','<div class="run-modal-backdrop" id="run-finish-modal"><div class="run-finish-modal"><h3>Confirm Finish</h3><p>¿Cómo te sentiste? Añade comentarios sobre tu carrera.</p><textarea id="run-finish-note" placeholder="Comentario (opcional)">'+(ses.note||'')+'</textarea><button class="primary" onclick="saveRun('+runningSelectedSession+')">Finish Run</button><button class="sec" onclick="cancelFinishRun()">Cancel</button></div></div>');}
+function confirmFinishRun(){const s=document.getElementById('running'),ses=state.sessions[selected]||{};runFinishPrompt=true;const old=document.getElementById('run-finish-modal');if(old)old.remove();s.insertAdjacentHTML('beforeend','<div class="run-modal-backdrop" id="run-finish-modal"><div class="run-finish-modal"><h3>Confirm Finish</h3><p>How did you feel? Add comments about your run.</p><textarea id="run-finish-note" placeholder="Comentario (opcional)">'+(ses.note||'')+'</textarea><button class="primary" onclick="saveRun('+runningSelectedSession+')">Finish Run</button><button class="sec" onclick="cancelFinishRun()">Cancel</button></div></div>');}
 function cancelFinishRun(){const el=document.getElementById('run-finish-modal');if(el)el.remove();runFinishPrompt=false;}
 function saveRun(i){
  const x=state.sessions[selected]||{};let total=0;
@@ -381,24 +381,24 @@ function saveRun(i){
  x.completed=true;x.runStarted=false;x.runFinishedAt=new Date().toISOString();state.sessions[selected]=x;save();
  runTracking=false;runFinishPrompt=false;page('calendar');
 }
-function progressPage(){const entries=Object.entries(state.sessions).filter(e=>e[1].completed).sort((a,b)=>b[0].localeCompare(a[0])),runs=entries.filter(e=>(e[1].type||'').indexOf('run')===0),lifts=entries.filter(e=>(e[1].type||'').indexOf('strength')===0);let h='<div class="ey2">Tu evolución</div><h2>Historial de entrenamientos</h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>Sesiones</span></div><div class="stat"><strong>'+lifts.length+'</strong><span>Fuerza</span></div><div class="stat"><strong>'+runs.length+'</strong><span>Running</span></div></div><div class="card"><h3>Sesiones anteriores</h3>'+(entries.length?entries.map(e=>'<div class="line"><div class="ico">'+(e[1].type.indexOf('run')===0?'↗':'✦')+'</div><div class="grow"><b>'+label(e[1].type)+'</b><div class="small">'+date(e[0]).toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(e[1].km?' · '+e[1].km+' km':'')+(e[1].time?' · '+e[1].time:'')+'</div></div><span>✓</span></div>').join(''):'<p class="muted">Todavía no hay sesiones completadas.</p>')+'</div><div class="card"><h3>Respaldo local</h3><p class="small">Las copias se guardan en este dispositivo. Se crea una copia automática al abrir la app cuando vence la frecuencia elegida.</p><label class="small">Backup automático</label><select class="field" id="backupFrequency" onchange="setBackupFrequency(this.value)"><option value="off">Desactivado</option><option value="daily" selected>Diario</option><option value="weekly">Semanal</option><option value="monthly">Mensual</option></select><label class="small">Conservar copias</label><select class="field" id="backupRetention" onchange="setBackupRetention(this.value)"><option value="2">2 copias</option><option value="3" selected>3 copias</option><option value="5">5 copias</option></select><p class="small" id="backupStatus"></p><button class="primary" onclick="createLocalBackup(true)">Crear copia ahora</button><div id="backupList"></div><button class="sec" style="width:100%;margin-top:10px" onclick="backup()">Exportar archivo JSON</button><label class="sec" style="display:block;text-align:center;margin-top:8px;cursor:pointer">Importar archivo JSON<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div>';document.getElementById('progress').innerHTML=h;const c=backupSettings();document.getElementById('backupFrequency').value=c.frequency;document.getElementById('backupRetention').value=String(c.retention);renderBackupList();}
+function progressPage(){const entries=Object.entries(state.sessions).filter(e=>e[1].completed).sort((a,b)=>b[0].localeCompare(a[0])),runs=entries.filter(e=>(e[1].type||'').indexOf('run')===0),lifts=entries.filter(e=>(e[1].type||'').indexOf('strength')===0);let h='<div class="ey2">Your progress</div><h2>Workout history</h2><div class="stats"><div class="stat"><strong>'+entries.length+'</strong><span>Sessions</span></div><div class="stat"><strong>'+lifts.length+'</strong><span>Strength</span></div><div class="stat"><strong>'+runs.length+'</strong><span>Running</span></div></div><div class="card"><h3>Sessions anteriores</h3>'+(entries.length?entries.map(e=>'<div class="line"><div class="ico">'+(e[1].type.indexOf('run')===0?'↗':'✦')+'</div><div class="grow"><b>'+label(e[1].type)+'</b><div class="small">'+date(e[0]).toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(e[1].km?' · '+e[1].km+' km':'')+(e[1].time?' · '+e[1].time:'')+'</div></div><span>✓</span></div>').join(''):'<p class="muted">No completed sessions yet.</p>')+'</div><div class="card"><h3>Local backup</h3><p class="small">Las copias se guardan en este dispositivo. Se crea una copia automática al abrir la app cuando vence la frecuencia elegida.</p><label class="small">Automatic backup</label><select class="field" id="backupFrequency" onchange="setBackupFrequency(this.value)"><option value="off">Off</option><option value="daily" selected>Diario</option><option value="weekly">Weekl</option><option value="monthly">Mensual</option></select><label class="small">Conservar copias</label><select class="field" id="backupRetention" onchange="setBackupRetention(this.value)"><option value="2">2 copias</option><option value="3" selected>3 copias</option><option value="5">5 copias</option></select><p class="small" id="backupStatus"></p><button class="primary" onclick="createLocalBackup(true)">Crear copia ahora</button><div id="backupList"></div><button class="sec" style="width:100%;margin-top:10px" onclick="backup()">Exportar archivo JSON</button><label class="sec" style="display:block;text-align:center;margin-top:8px;cursor:pointer">Importar archivo JSON<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div>';document.getElementById('progress').innerHTML=h;const c=backupSettings();document.getElementById('backupFrequency').value=c.frequency;document.getElementById('backupRetention').value=String(c.retention);renderBackupList();}
 
 function weightPage(){
  const weights=state.weights||{},today=iso(new Date()),dates=Object.keys(weights).filter(d=>Number(weights[d])>0).sort();
  const current=weights[today]||'';
- let h='<div class="ey2">Seguimiento diario</div><h2>Mi peso</h2><div class="card"><h3>Registrar peso</h3><p class="small">Registra el valor una vez al día, idealmente en condiciones similares. Puedes elegir otra fecha para completar o corregir un registro.</p><label class="small">Fecha</label><input id="weightDate" class="field" type="date" value="'+today+'"><label class="small">Peso (kg)</label><input id="weightValue" class="field" type="number" inputmode="decimal" step=".1" min="1" max="500" placeholder="Ej. 59.4" value="'+current+'"><button class="primary" onclick="saveWeight()">Guardar peso</button></div>';
+ let h='<div class="ey2">Daily tracking</div><h2>My weight</h2><div class="card"><h3>Log weight</h3><p class="small">Registra el valor una vez al día, idealmente en condiciones similares. Puedes elegir otra fecha para completar o corregir un registro.</p><label class="small">Date</label><input id="weightDate" class="field" type="date" value="'+today+'"><label class="small">Weight (kg)</label><input id="weightValue" class="field" type="number" inputmode="decimal" step=".1" min="1" max="500" placeholder="Ej. 59.4" value="'+current+'"><button class="primary" onclick="saveWeight()">Save weight</button></div>';
  if(dates.length){
   const vals=dates.map(d=>Number(weights[d])),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(max-min,0.5),w=600,hh=230,pad=34;
   const pts=dates.map((d,i)=>{const x=pad+(dates.length===1?0:i*(w-2*pad)/(dates.length-1)),y=hh-pad-((Number(weights[d])-min)/range)*(hh-2*pad);return {x,y,d,v:Number(weights[d])};});
   const poly=pts.map(p=>p.x+','+p.y).join(' ');
-  h+='<div class="card"><h3>Evolución del peso</h3><div class="stats"><div class="stat"><strong>'+vals[vals.length-1].toFixed(1)+'</strong><span>Último (kg)</span></div><div class="stat"><strong>'+Math.min(...vals).toFixed(1)+'</strong><span>Mínimo (kg)</span></div><div class="stat"><strong>'+Math.max(...vals).toFixed(1)+'</strong><span>Máximo (kg)</span></div></div><div style="width:100%;overflow:hidden;margin-top:12px"><svg viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="Gráfica de evolución del peso" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><line x1="'+pad+'" y1="'+(hh-pad)+'" x2="'+(w-pad)+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><polyline points="'+poly+'" fill="none" stroke="#465cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#83eaf4" stroke="#465cff" stroke-width="2"><title>'+p.d+': '+p.v.toFixed(1)+' kg</title></circle>').join('')+'</svg></div><p class="small">La gráfica conecta tus registros diarios; los espacios sin registro no se rellenan.</p></div>';
+  h+='<div class="card"><h3>Weight progress</h3><div class="stats"><div class="stat"><strong>'+vals[vals.length-1].toFixed(1)+'</strong><span>Latest (kg)</span></div><div class="stat"><strong>'+Math.min(...vals).toFixed(1)+'</strong><span>Lowest (kg)</span></div><div class="stat"><strong>'+Math.max(...vals).toFixed(1)+'</strong><span>Highest (kg)</span></div></div><div style="width:100%;overflow:hidden;margin-top:12px"><svg viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="Gráfica de evolución del peso" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><line x1="'+pad+'" y1="'+(hh-pad)+'" x2="'+(w-pad)+'" y2="'+(hh-pad)+'" stroke="#dfe4e9"/><polyline points="'+poly+'" fill="none" stroke="#465cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#83eaf4" stroke="#465cff" stroke-width="2"><title>'+p.d+': '+p.v.toFixed(1)+' kg</title></circle>').join('')+'</svg></div><p class="small">La gráfica conecta tus registros diarios; los espacios sin registro no se rellenan.</p></div>';
   h+='<div class="card"><h3>Registros anteriores</h3>'+dates.slice().reverse().map(d=>'<div class="histrow"><span>'+date(d).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})+'</span><b>'+Number(weights[d]).toFixed(1)+' kg</b></div>').join('')+'</div>';
- }else{h+='<div class="card"><h3>Tu gráfica aparecerá aquí</h3><p class="muted">Cuando guardes tu primer peso, empezaremos a construir tu evolución.</p></div>';}
+ }else{h+='<div class="card"><h3>Your chart will appear here</h3><p class="muted">Your progress chart will appear after you log your first weight.</p></div>';}
  document.getElementById('weight').innerHTML=h;
 }
 function saveWeight(){
  const d=document.getElementById('weightDate').value,v=Number(document.getElementById('weightValue').value);
- if(!d||!Number.isFinite(v)||v<=0||v>500){alert('Introduce una fecha y un peso válido.');return;}
+ if(!d||!Number.isFinite(v)||v<=0||v>500){alert('Enter a valid date and weight.');return;}
  state.weights=state.weights||{};state.weights[d]=Math.round(v*10)/10;save();weightPage();
 }
 const LOCAL_BACKUP_KEY='ss_husband_local_backups';
@@ -409,10 +409,10 @@ function setBackupRetention(v){const c=backupSettings();c.retention=Math.max(2,M
 function trimLocalBackups(){const c=backupSettings(),items=getLocalBackups().slice(0,c.retention);localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify(items));}
 function createLocalBackup(manual){const items=getLocalBackups();items.unshift({createdAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(state))});const c=backupSettings();localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify(items.slice(0,c.retention)));if(manual){progressPage();alert('Copia local creada.');}return true;}
 function autoLocalBackup(){const c=backupSettings();if(c.frequency==='off')return;const items=getLocalBackups(),last=items[0]&&new Date(items[0].createdAt).getTime(),now=Date.now(),days=c.frequency==='daily'?1:c.frequency==='weekly'?7:30;if(!last||now-last>=days*86400000)createLocalBackup(false);}
-function renderBackupList(){const el=document.getElementById('backupList');if(!el)return;const items=getLocalBackups();el.innerHTML=items.length?'<h3 style="margin-top:16px">Copias guardadas</h3>'+items.map((b,i)=>'<div class="histrow"><span>'+new Date(b.createdAt).toLocaleString('es')+'</span><button class="sec" onclick="restoreLocalBackup('+i+')">Restaurar</button></div>').join(''):'<p class="small">Todavía no hay copias locales.</p>';const st=document.getElementById('backupStatus');if(st)st.textContent=items.length?'Última copia: '+new Date(items[0].createdAt).toLocaleString('es'):'No hay copias guardadas.';}
-function restoreLocalBackup(i){const item=getLocalBackups()[i];if(!item||!confirm('Esto reemplazará los datos actuales. ¿Quieres continuar?'))return;state=item.data||{};state.schedule=state.schedule||Object.assign({},defaults);state.sessions=state.sessions||{};save();page('calendar');alert('Copia restaurada.');}
+function renderBackupList(){const el=document.getElementById('backupList');if(!el)return;const items=getLocalBackups();el.innerHTML=items.length?'<h3 style="margin-top:16px">Copias guardadas</h3>'+items.map((b,i)=>'<div class="histrow"><span>'+new Date(b.createdAt).toLocaleString('en-GB')+'</span><button class="sec" onclick="restoreLocalBackup('+i+')">Restaurar</button></div>').join(''):'<p class="small">No local backups yet.</p>';const st=document.getElementById('backupStatus');if(st)st.textContent=items.length?'Last backup: '+new Date(items[0].createdAt).toLocaleString('es'):'No backups saved.';}
+function restoreLocalBackup(i){const item=getLocalBackups()[i];if(!item||!confirm('This will replace your current data. Do you want to continue?'))return;state=item.data||{};state.schedule=state.schedule||Object.assign({},defaults);state.sessions=state.sessions||{};save();page('calendar');alert('Copia restaurada.');}
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='stride-strength-husband-backup.json';a.click();URL.revokeObjectURL(a.href);}
-function restore(e){const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{const data=JSON.parse(reader.result);if(!data||typeof data!=='object')throw new Error('invalid');if(!confirm('Esto reemplazará los datos actuales. ¿Quieres continuar?'))return;state=data;state.schedule=state.schedule||Object.assign({},defaults);state.sessions=state.sessions||{};save();page('calendar');alert('Copia importada.');}catch(err){alert('Archivo no válido.');}};reader.readAsText(file);e.target.value='';}
+function restore(e){const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{const data=JSON.parse(reader.result);if(!data||typeof data!=='object')throw new Error('invalid');if(!confirm('This will replace your current data. Do you want to continue?'))return;state=data;state.schedule=state.schedule||Object.assign({},defaults);state.sessions=state.sessions||{};save();page('calendar');alert('Backup imported.');}catch(err){alert('Invalid file.');}};reader.readAsText(file);e.target.value='';}
 calendar();
 autoLocalBackup();
 let refreshingAfterUpdate=false;
