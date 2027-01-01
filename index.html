@@ -644,7 +644,7 @@ function saveWeight(){
  state.weights=state.weights||{};state.weights[d]=Math.round(v*10)/10;save();weightPage();
 }
 const LOCAL_BACKUP_KEY='ss_local_backups';
-function getLocalBackups(){try{return JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY)||'[]');}catch(e){return [];}}
+function getLocalBackups(){try{const items=JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY)||'[]');let changed=false;if(Array.isArray(items))items.forEach(item=>{if(item&&item.data&&Object.prototype.hasOwnProperty.call(item.data,'progressPhotos')){delete item.data.progressPhotos;changed=true;}});if(changed)localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify(items));return Array.isArray(items)?items:[];}catch(e){return [];}}
 function backupSettings(){try{return JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY+'_settings')||'null')||{frequency:'daily',retention:3};}catch(e){return {frequency:'daily',retention:3};}}
 function setBackupFrequency(v){const c=backupSettings();c.frequency=v;localStorage.setItem(LOCAL_BACKUP_KEY+'_settings',JSON.stringify(c));}
 function setBackupRetention(v){const c=backupSettings();c.retention=Math.max(2,Math.min(5,Number(v)||3));localStorage.setItem(LOCAL_BACKUP_KEY+'_settings',JSON.stringify(c));trimLocalBackups();renderBackupList();}
