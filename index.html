@@ -228,7 +228,6 @@ function buildHalfMarathonDetails(){
   ts.push({title:'Cool Down',description:t[3]+'KM Cool Down',target:t[3]+' km',mode:'RUN',rounds:1});
   out.push(ts);
   const ls=[{title:'Warm Up',description:'Light jog/walk for 5–10 minutes to prepare for the run.',duration:'5 min',mode:'JOG/WALK',rounds:1},{title:'Long Run',description:l[2],target:l[0]+' km'+(l[1]?' · RPE '+l[1]:''),mode:'RUN',rounds:1}];
-  if(l[3])ls.push({title:'Finish Strong',description:'Finish the final '+l[3]+' at a slightly faster effort (RPE '+l[4]+').',target:l[3]+' · RPE '+l[4],mode:'RUN',rounds:1});
   ls.push({title:'Cool Down',description:'Cool-down for recovery: 5–10 min walk + stretching.',duration:'5 min',mode:'WALK',rounds:1});
   out.push(ls);
  });
