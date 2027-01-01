@@ -461,7 +461,7 @@ function toggleStrengthSection(key){strengthCollapsed[key]=!strengthCollapsed[ke
 function showExerciseDetails(di,ei){const name=exerciseChoice(di,ei),description=strengthExerciseDetails[name]||'Use a controlled range of motion, brace your trunk and keep the working joints aligned. Move without momentum, maintain a comfortable range and stop if you feel pain. The original recordings did not show exercise-specific written instructions for this movement.';const box=document.createElement('div');box.className='details-overlay';box.id='exerciseDetailsOverlay';box.innerHTML='<div class="details-sheet"><div class="row"><span class="details-kicker">Exercise details</span><button class="sec" onclick="closeExerciseDetails()">✕</button></div><h2>'+escapeHtml(name)+'</h2><h3>Instructions</h3><p>'+escapeHtml(description)+'</p><button class="details-close" onclick="closeExerciseDetails()">Close</button></div>';document.body.appendChild(box);}
 function closeExerciseDetails(){const el=document.getElementById('exerciseDetailsOverlay');if(el)el.remove();}
 function inProgressWorkoutCard(){
- const candidates=Object.entries(state.sessions||{}).filter(([d,x])=>x&&!x.completed&&x.workoutStartedAt);
+ const candidates=Object.entries(state.sessions||{}).filter(([d,x])=>{if(!x||x.completed||!x.workoutStartedAt)return false;const isRun=x.programKind==='running'||String(x.type||'').startsWith('run');return isRun?x.runStarted===true:true;});
  if(!candidates.length)return '';
  const [d,x]=candidates.sort((a,b)=>String(b[1].workoutStartedAt).localeCompare(String(a[1].workoutStartedAt)))[0];
  const isRun=(x.programKind==='running'||String(x.type||'').startsWith('run'));
