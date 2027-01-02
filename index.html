@@ -403,8 +403,10 @@ function runningWorkoutIntroHTML(active,wi,ri){
  return '<div class="run-week-intro" style="margin:12px 0 16px;padding:16px;border-radius:14px;background:#f2fbfa"><b>'+title+'</b>'+(total?'<p class="small">'+total+'</p>':'')+'<p>'+body+'</p>'+(daily?'<div style="border-top:1px solid #dcefed;margin-top:12px;padding-top:12px"><b>'+(ri===0?'This workout':'Session details')+'</b><p>'+daily+'</p></div>':'')+'</div>';
 }
 
-let programKind=state.programSelection==='strength'?'strength':'running',programWeek=Number.isInteger(state.programWeek)?state.programWeek:0,strengthModeChoice=state.strengthModeChoice||'gym';
+function calendarWeekIndex(){const today=new Date();today.setHours(0,0,0,0);const start=new Date(2027,0,4);return Math.max(0,Math.floor((today-start)/604800000));}
+let programKind=state.programSelection==='strength'?'strength':'running',programWeek=calendarWeekIndex(),programWeekAutoAnchor=programWeek,strengthModeChoice=state.strengthModeChoice||'gym';
 function calendar(){
+ const currentWeek=calendarWeekIndex();if(currentWeek!==programWeekAutoAnchor){programWeekAutoAnchor=currentWeek;programWeek=currentWeek;state.programWeek=currentWeek;save();}
  const kind=state.programSelection==='strength'?'strength':'running';programKind=kind;const activeRun=state.runningProgram||'none';
  const cfg={'5k':{weeks:8,days:2,title:'5KM Running'},'10k':{weeks:10,days:2,title:'10K Running'},'21k':{weeks:16,days:3,title:'21KM Running'},'42k':{weeks:20,days:3,title:'42KM Beginner Marathon'}}[activeRun];
  const weeks=kind==='running'?(cfg?cfg.weeks:1):12,days=kind==='running'?(cfg?cfg.days:0):3;programWeek=Math.max(0,Math.min(weeks-1,programWeek));
@@ -433,8 +435,8 @@ function calendar(){
  }
  document.getElementById('calendar').innerHTML=h;
 }
-function selectProgramKind(kind){programKind=kind;state.programSelection=kind;programWeek=0;save();calendar();}
-function requestRunningProgramChange(next){const current=state.runningProgram||'none';if(next===current){calendar();return;}const names={'5k':'5KM Running','10k':'10K Running','21k':'21KM Running','42k':'42KM Beginner Marathon','none':'No running program'};const msg=next==='none'?'Remove the active running program? Running is optional and Strength will remain available. Existing run logs will be kept.':'Switch the active running program from '+names[current]+' to '+names[next]+'? Only one running program can be active at a time. Existing run logs will be kept.';if(!confirm(msg)){calendar();return;}state.runningProgram=next;programWeek=0;state.programWeek=0;runningBrowseWeek=0;runningSelectedSession=0;runTracking=false;save();calendar();}
+function selectProgramKind(kind){programKind=kind;state.programSelection=kind;programWeek=calendarWeekIndex();save();calendar();}
+function requestRunningProgramChange(next){const current=state.runningProgram||'none';if(next===current){calendar();return;}const names={'5k':'5KM Running','10k':'10K Running','21k':'21KM Running','42k':'42KM Beginner Marathon','none':'No running program'};const msg=next==='none'?'Remove the active running program? Running is optional and Strength will remain available. Existing run logs will be kept.':'Switch the active running program from '+names[current]+' to '+names[next]+'? Only one running program can be active at a time. Existing run logs will be kept.';if(!confirm(msg)){calendar();return;}state.runningProgram=next;programWeek=calendarWeekIndex();state.programWeek=programWeek;runningBrowseWeek=programWeek;runningSelectedSession=0;runTracking=false;save();calendar();}
 function selectProgramWeek(w){programWeek=Math.max(0,Math.min(programKind==='running'?({ '5k':7,'10k':9,'21k':15,'42k':19 }[state.runningProgram]??9):11,w));state.programWeek=programWeek;save();calendar();}
 function chooseProgramStrengthMode(mode){strengthModeChoice=mode;state.strengthModeChoice=mode;save();calendar();}
 function startProgramWorkout(kind,index){
