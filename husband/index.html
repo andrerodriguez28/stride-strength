@@ -492,11 +492,9 @@ function resumeWorkout(d){
 function strengthPage(force){
  const t=type(selected),di=force===undefined?(t==='strength2'?2:t==='strength1'?1:0):force;
  currentStrengthDay=di;
- const ses=state.sessions[selected]||{},bi=strengthBlockInfo(selected),mode=ses.strengthMode||'timeCrunch';
+ const ses=state.sessions[selected]||{},bi=strengthBlockInfo(selected),mode=ses.strengthMode||strengthModeChoice||'gym';
  const program=activeStrength(di),baseSets=mode==='gym'?3:2;
  let h='<button class="workout-back" onclick="requestWorkoutExit()"><span>‹</span> Back</button><div class="ey2">STRENGTH WORKOUT</div><h2>'+program.name+'</h2>'+
- '<div class="card"><b>Workout mode</b><p class="small">Gym mode starts with 3 sets; Time Crunch starts with 2. You can add sets to any exercise.</p>'+
- '<div class="row" style="gap:8px;margin-top:10px"><button class="'+(mode==='gym'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'gym\')">Gym normal · 3 sets</button><button class="'+(mode==='timeCrunch'?'primary':'sec')+'" style="flex:1;margin:0" onclick="setStrengthMode('+di+',\'timeCrunch\')">Time Crunch · 2 sets</button></div></div>'+
  '<div class="card"><b>'+bi.name+'</b><p class="muted">Maintain good form and record the reps and weight for each set.</p></div>'+
  '<p class="muted">You can replace exercises for today only or permanently, skip exercises, and view your history.</p>';
  let openGroup='';
